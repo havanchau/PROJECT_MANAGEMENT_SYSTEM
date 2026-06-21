@@ -13,7 +13,7 @@
 
 ## Description
 
-Initialize a React + TypeScript project using Vite in the `frontend/` directory. Full configuration of core libraries:
+Initialize a React + TypeScript project using Vite in the `apps/web` workspace. Full configuration of core libraries:
 
 1. **Ant Design**: Main UI component library
 2. **React Query (TanStack Query)**: Manage server state, API caching, and mutations
@@ -31,13 +31,14 @@ Organize folder structure clearly, scalable, suitable for large projects.
 - [ ] Ant Design is installed, theme configured, and sample component rendered
 - [ ] React Query `QueryClientProvider` is setup with default options (staleTime, retry)
 - [ ] Zustand store activity template (e.g. sidebar state)
-- [ ] Complete folder structure: `components/`, `pages/`, `hooks/`, `services/`, `store/`, `types/`, `utils/`, `layouts/`, `routes/`
+- [ ] Complete folder structure: `src/app/`, `src/shell/`, `src/features/`, `src/shared/`, `src/styles/`
 - [ ] ESLint + Prettier configuration for React + TypeScript
 - [ ] Axios instance is created with base URL from env, interceptors for auth header and error handling
 - [ ] React Router configured with basic routes: `/login`, `/register`, `/dashboard`, `/*` (404)
-- [ ] `npm run dev` successfully started the dev server
+- [ ] `npm run dev --workspace=@pms/web` successfully starts the dev server
 - [ ] `npm run build` creates a production build without errors
-- [ ] Path aliases configuration (`@/` -> `src/`)
+- [ ] Path aliases configured for `@app/*`, `@shell/*`, `@features/*`, `@shared/*`
+- [ ] `apps/web` imports shared config/contracts through `@pms/config` and `@pms/contracts`
 
 ---
 
@@ -103,26 +104,24 @@ const apiClient = axios.create({
 
 | Action | File Path |
 |--------|-----------|
-| Create | `frontend/package.json` |
-| Create | `frontend/vite.config.ts` |
-| Create | `frontend/tsconfig.json` |
-| Create | `frontend/tsconfig.node.json` |
-| Create | `frontend/.eslintrc.cjs` |
-| Create | `frontend/.prettierrc` |
-| Create | `frontend/index.html` |
-| Create | `frontend/src/main.tsx` |
-| Create | `frontend/src/App.tsx` |
-| Create | `frontend/src/vite-env.d.ts` |
-| Create | `frontend/src/routes/index.tsx` |
-| Create | `frontend/src/services/api-client.ts` |
-| Create | `frontend/src/store/ui.store.ts` |
-| Create | `frontend/src/hooks/.gitkeep` |
-| Create | `frontend/src/components/.gitkeep` |
-| Create | `frontend/src/pages/NotFoundPage.tsx` |
-| Create | `frontend/src/types/.gitkeep` |
-| Create | `frontend/src/utils/.gitkeep` |
-| Create | `frontend/src/layouts/MainLayout.tsx` |
-| Create | `frontend/src/layouts/AuthLayout.tsx` |
+| Create | `apps/web/package.json` |
+| Create | `apps/web/vite.config.ts` |
+| Create | `apps/web/tsconfig.json` |
+| Create | `apps/web/tsconfig.node.json` |
+| Create | `apps/web/.eslintrc.cjs` |
+| Create | `apps/web/.prettierrc` |
+| Create | `apps/web/index.html` |
+| Create | `apps/web/src/main.tsx` |
+| Create | `apps/web/src/app/App.tsx` |
+| Create | `apps/web/src/app/routes/AppRoutes.tsx` |
+| Create | `apps/web/src/shell/WorkspaceShell/WorkspaceShell.tsx` |
+| Create | `apps/web/src/shared/api/http-client.ts` |
+| Create | `apps/web/src/shared/stores/ui.store.ts` |
+| Create | `apps/web/src/features/auth/.gitkeep` |
+| Create | `apps/web/src/features/dashboard/.gitkeep` |
+| Create | `apps/web/src/shared/components/.gitkeep` |
+| Create | `apps/web/src/shared/types/.gitkeep` |
+| Create | `apps/web/src/shared/utils/.gitkeep` |
 
 ---
 

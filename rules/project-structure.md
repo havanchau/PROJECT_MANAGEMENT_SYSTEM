@@ -1,608 +1,327 @@
 # Project Structure Rules - Project Management System
 
-> Standard folder structure and code organization for the entire project. All new modules **REQUIRED** to follow this structure.
+> Required monorepo structure for the whole project. The repository uses an `apps/*` layout: `apps/api` for the NestJS backend, `apps/web` for the React frontend, and shared packages for configuration/contracts used by both apps.
 
 ---
 
-## 1. Monorepo Structure Overview
+## 1. Root Monorepo Structure
 
-```
+```text
 PROJECT_MANAGEMENT_SYSTEM/
-├── frontend/                   # React + TypeScript application
-├── backend/                    # NestJS + TypeScript application
-├── shared/                     # Shared types, constants, utils (optional)
-├── docker/                     # Docker configurations
-│   ├── nginx/                  # Nginx config (reverse proxy)
-│   ├── postgres/               # PostgreSQL init scripts
-│   └── redis/                  # Redis config
-├── docs/                       # Project documentation
-├── rules/                      # Development rules & standards (this folder)
-├── .github/                    # GitHub Actions, PR templates
-│   ├── workflows/              # CI/CD workflows
+├── apps/
+│   ├── api/                         # NestJS backend application
+│   └── web/                         # React frontend application
+├── packages/
+│   ├── config/                      # Shared config constants/schemas for api + web
+│   ├── contracts/                   # Shared TypeScript DTOs, API types, event names
+│   └── utils/                       # Shared pure utilities only when used by both apps
+├── infra/
+│   ├── docker/
+│   ├── nginx/
+│   ├── postgres/
+│   └── redis/
+├── docs/
+├── rules/
+├── tickets/
+├── .github/
+│   ├── workflows/
 │   └── pull_request_template.md
-├── docker-compose.yml          # Development environment
-├── docker-compose.prod.yml     # Production environment
-├── .gitignore
+├── docker-compose.yml
+├── docker-compose.prod.yml
+├── package.json
+├── package-lock.json
+├── tsconfig.base.json
 ├── .editorconfig
+├── .gitignore
 ├── README.md
-└── PROJECT_MANAGEMENT_SYSTEM.md  # Project specification
+└── PROJECT_MANAGEMENT_SYSTEM.md
 ```
 
-### 1.1. Monorepo Rules
+### Root Rules
 
-- Frontend and Backend are **2 separate projects** with separate `package.json`.
-- Shared code (if any) is placed in the `shared/` folder - mainly TypeScript types and constants.
-- Docker configs are centralized in `docker/`.
-- **DO NOT** put business logic or utilities at the root level.
-- Each sub-project can be built and tested **independently**.
+- Backend code lives in `apps/api`.
+- Frontend code lives in `apps/web`.
+- Shared configuration used by both apps lives in `packages/config`.
+- Shared API contracts, DTO-like types, and realtime event names live in `packages/contracts`.
+- Root `npm start` must start both backend and frontend together.
+- Root scripts must orchestrate apps; root must not contain application business logic.
+- App-specific config stays inside the app. Cross-app config goes into `packages/config`.
 
 ---
 
-## 2. Frontend Structure
+## 2. Root Workspace Scripts
 
-```
-frontend/
-├── public/                         # Static assets
-│   ├── favicon.ico
-│   └── index.html
-├── src/
-│   ├── api/                        # API layer - HTTP client & API functions
-│   │   ├── axios-instance.ts       #   Axios config (base URL, interceptors)
-│   │   ├── auth.api.ts             #   Auth API calls
-│   │   ├── task.api.ts             #   Task API calls
-│   │   ├── project.api.ts          #   Project API calls
-│   │   └── ...
-│   │
-│   ├── assets/                     # Static resources
-│   │   ├── images/                 #   Image files
-│   │   ├── icons/                  #   Custom SVG icons
-│ │ └── fonts/ # Custom fonts (if any)
-│   │
-│   ├── components/                 # Shared/reusable components
-│   │   ├── common/                 #   Generic UI components
-│   │   │   ├── AppLayout/          #     Main layout wrapper
-│   │   │   │   ├── AppLayout.tsx
-│   │   │   │   ├── AppLayout.module.css
-│   │   │   │   └── Sidebar.tsx
-│   │   │   ├── LoadingSpinner/
-│   │   │   │   └── LoadingSpinner.tsx
-│   │   │   ├── ErrorBoundary/
-│   │   │   │   └── ErrorBoundary.tsx
-│   │   │   ├── ConfirmModal/
-│   │   │   │   └── ConfirmModal.tsx
-│   │   │   └── UserAvatar/
-│   │   │       └── UserAvatar.tsx
-│   │   ├── task/                   #   Task-related shared components
-│   │   │   ├── TaskCard/
-│   │   │   │   ├── TaskCard.tsx
-│   │   │   │   └── TaskCard.module.css
-│   │   │   ├── TaskStatusBadge/
-│   │   │   │   └── TaskStatusBadge.tsx
-│   │   │   └── TaskPriorityIcon/
-│   │   │       └── TaskPriorityIcon.tsx
-│   │   └── project/                #   Project-related shared components
-│   │       └── ProjectSelect/
-│   │           └── ProjectSelect.tsx
-│   │
-│   ├── constants/                  # Application constants
-│   │   ├── app.constants.ts        #   General app constants
-│   │   ├── routes.constants.ts     #   Route path constants
-│   │   ├── task.constants.ts       #   Task-related constants
-│   │   └── api.constants.ts        #   API endpoint constants
-│   │
-│ ├──contexts/ # React Contexts (limited use)
-│ │ └── AuthContext.tsx # Authentication context (if not using Zustand)
-│   │
-│   ├── hooks/                      # Global custom hooks
-│   │   ├── useAuth.ts              #   Authentication hook
-│   │   ├── useDebounce.ts          #   Debounce hook
-│   │   ├── useSocket.ts            #   Socket.IO connection hook
-│   │   ├── usePermission.ts        #   Permission check hook
-│   │   └── useMediaQuery.ts        #   Responsive hook
-│   │
-│   ├── pages/                      # Page components (route-level)
-│   │   ├── auth/                   #   Authentication pages
-│   │   │   ├── LoginPage/
-│   │   │   │   ├── LoginPage.tsx
-│   │   │   │   ├── LoginPage.module.css
-│   │   │   │   └── useLoginForm.ts
-│   │   │   └── RegisterPage/
-│   │   │       ├── RegisterPage.tsx
-│   │   │       └── useRegisterForm.ts
-│   │   ├── dashboard/              #   Dashboard page
-│   │   │   ├── DashboardPage.tsx
-│   │   │   ├── components/         #   Page-specific components
-│   │   │   │   ├── StatsWidget.tsx
-│   │   │   │   ├── TasksByStatusChart.tsx
-│   │   │   │   └── TeamWorkload.tsx
-│   │   │   └── useDashboard.ts
-│   │   ├── project/                #   Project pages
-│   │   │   ├── ProjectListPage/
-│   │   │   ├── ProjectDetailPage/
-│   │   │   └── ProjectSettingsPage/
-│   │   ├── board/                  #   Kanban Board page
-│   │   │   ├── BoardPage.tsx
-│   │   │   ├── BoardPage.module.css
-│   │   │   ├── components/
-│   │   │   │   ├── BoardColumn.tsx
-│   │   │   │   ├── BoardFilter.tsx
-│   │   │   │   └── DraggableTaskCard.tsx
-│   │   │   ├── useKanbanBoard.ts
-│   │   │   └── useDragAndDrop.ts
-│   │   ├── task/                   #   Task pages
-│   │   │   ├── TaskDetailPage/
-│   │   │   └── TaskCreatePage/
-│   │   └── sprint/                 #   Sprint pages
-│   │       └── SprintBoardPage/
-│   │
-│   ├── routes/                     # Route configuration
-│   │   ├── AppRoutes.tsx           #   Main route definitions
-│   │   ├── PrivateRoute.tsx        #   Auth-protected route wrapper
-│   │   └── routes.config.ts        #   Route path config
-│   │
-│   ├── services/                   # Business logic services
-│   │   └── socket.service.ts       #   Socket.IO client service
-│   │
-│   ├── stores/                     # Zustand stores (UI state ONLY)
-│   │   ├── ui.store.ts             #   Sidebar, modal, theme state
-│   │   └── board.store.ts          #   Board drag state, active filters
-│   │
-│   ├── styles/                     # Global styles
-│   │   ├── global.css              #   Global CSS
-│   │   ├── variables.css           #   CSS custom properties
-│   │   ├── antd-overrides.css      #   Ant Design theme overrides
-│   │   └── mixins.css              #   Reusable CSS mixins
-│   │
-│   ├── types/                      # TypeScript type definitions
-│   │   ├── auth.types.ts           #   Auth-related types
-│   │   ├── user.types.ts           #   User types
-│   │   ├── project.types.ts        #   Project types
-│   │   ├── task.types.ts           #   Task types
-│   │   ├── comment.types.ts        #   Comment types
-│   │   ├── api.types.ts            #   API response types
-│   │   └── common.types.ts         #   Shared/generic types
-│   │
-│   ├── utils/                      # Utility functions
-│   │   ├── date.utils.ts           #   Date formatting/manipulation
-│   │   ├── string.utils.ts         #   String utilities
-│   │   ├── validation.utils.ts     #   Frontend validation helpers
-│   │   ├── storage.utils.ts        #   LocalStorage/SessionStorage helpers
-│   │   └── permission.utils.ts     #   Permission check utilities
-│   │
-│   ├── App.tsx                     # Root App component
-│   ├── main.tsx                    # Entry point
-│   └── vite-env.d.ts              # Vite type declarations
-│
-├── .eslintrc.cjs                   # ESLint config
-├── .prettierrc                     # Prettier config
-├── tsconfig.json                   # TypeScript config
-├── tsconfig.node.json              # Node TypeScript config
-├── vite.config.ts                  # Vite config
-├── package.json
-└── package-lock.json
-```
+Root `package.json` must use npm workspaces:
 
-### 2.1. Frontend Folder Rules
-
-| Folders | Purpose | Rules |
-|---|---|---|
-| `api/` | API communication layer | 1 file per module. Contains only HTTP calls, no business logic |
-| `components/` | Shared, reusable components | Organized by domain (task/, project/, common/). Each component has 1 folder |
-| `constants/` | Application constants | Group by domain. Export named constants, UPPER_SNAKE_CASE |
-| `hooks/` | Global custom hooks | Contains only shared hooks. Page-specific hooks are placed in the page folder |
-| `pages/` | Route-level page components | Each page has 1 folder. Page-specific components are placed in the `components/` subfolder |
-| `routes/` | Route configuration | Contains only route definitions and wrappers |
-| `stores/` | Zustand stores | **UI state ONLY**. Server state uses React Query |
-| `styles/` | Global styles | Variables, mixins, Ant Design overrides |
-| `types/` | TypeScript types | Group by domain. Export interfaces & types |
-| `utils/` | Pure utility functions | Stateless, no side effects, easy to test |
-
----
-
-## 3. Backend Structure
-
-```
-backend/
-├── src/
-│   ├── common/                         # Shared code across modules
-│   │   ├── constants/                  #   Application constants
-│   │   │   ├── app.constants.ts
-│   │   │   └── error-messages.constants.ts
-│   │   ├── decorators/                 #   Custom decorators
-│   │   │   ├── current-user.decorator.ts    #   @CurrentUser() param decorator
-│   │   │   ├── roles.decorator.ts           #   @Roles() decorator
-│   │   │   └── api-paginated.decorator.ts   #   Swagger pagination decorator
-│   │   ├── dto/                        #   Shared DTOs
-│   │   │   ├── pagination.dto.ts       #     PaginationQueryDto (page, limit)
-│   │   │   └── api-response.dto.ts     #     ApiResponse wrapper
-│   │   ├── entities/                   #   Base entities
-│   │   │   └── base.entity.ts          #     BaseEntity (id, createdAt, updatedAt)
-│   │   ├── enums/                      #   Shared enums
-│   │   │   ├── role.enum.ts
-│   │   │   ├── task-status.enum.ts
-│   │   │   └── task-priority.enum.ts
-│   │   ├── exceptions/                 #   Custom exceptions
-│   │   │   ├── business.exception.ts
-│   │   │   └── not-found.exception.ts
-│   │   ├── filters/                    #   Exception filters
-│   │   │   ├── global-exception.filter.ts
-│   │   │   └── validation-exception.filter.ts
-│   │   ├── guards/                     #   Shared guards
-│   │   │   ├── jwt-auth.guard.ts
-│   │   │   ├── roles.guard.ts
-│   │   │   └── project-member.guard.ts
-│   │   ├── interceptors/              #   Shared interceptors
-│   │   │   ├── transform.interceptor.ts     #   Response transform
-│   │   │   └── logging.interceptor.ts       #   Request logging
-│   │   ├── interfaces/                 #   Shared interfaces
-│   │   │   ├── auth-user.interface.ts
-│   │   │   └── pagination.interface.ts
-│   │   ├── middleware/                 #   Shared middleware
-│   │   │   └── correlation-id.middleware.ts
-│   │   ├── pipes/                      #   Custom pipes
-│   │   │   └── parse-uuid.pipe.ts
-│   │   └── utils/                      #   Utility functions
-│   │       ├── hash.utils.ts
-│   │       ├── slug.utils.ts
-│   │       └── pagination.utils.ts
-│   │
-│   ├── config/                         # Configuration
-│   │   ├── app.config.ts               #   App configuration
-│   │   ├── database.config.ts          #   TypeORM configuration
-│   │   ├── redis.config.ts             #   Redis configuration
-│   │   ├── jwt.config.ts               #   JWT configuration
-│   │   ├── s3.config.ts                #   AWS S3 configuration
-│   │   └── cors.config.ts              #   CORS configuration
-│   │
-│   ├── database/                       # Database related
-│   │   ├── migrations/                 #   TypeORM migrations
-│   │   │   ├── 1719000000000-CreateUsersTable.ts
-│   │   │   ├── 1719000001000-CreateProjectsTable.ts
-│   │   │   └── ...
-│   │   ├── seeds/                      #   Seed data (development)
-│   │   │   ├── seed.ts
-│   │   │   └── user.seed.ts
-│   │   └── data-source.ts             #   TypeORM DataSource config
-│   │
-│   ├── modules/                        # Feature modules
-│   │   ├── auth/                       #   Authentication module
-│   │   │   ├── auth.module.ts
-│   │   │   ├── auth.controller.ts
-│   │   │   ├── auth.service.ts
-│   │   │   ├── auth.service.spec.ts
-│   │   │   ├── dto/
-│   │   │   │   ├── login.dto.ts
-│   │   │   │   ├── register.dto.ts
-│   │   │   │   └── token-response.dto.ts
-│   │   │   ├── guards/
-│   │   │   │   └── refresh-token.guard.ts
-│   │   │   └── strategies/
-│   │   │       ├── jwt.strategy.ts
-│   │   │       └── refresh-jwt.strategy.ts
-│   │   │
-│   │   ├── user/                       #   User module
-│   │   │   ├── user.module.ts
-│   │   │   ├── user.controller.ts
-│   │   │   ├── user.service.ts
-│   │   │   ├── user.service.spec.ts
-│   │   │   ├── user.repository.ts
-│   │   │   ├── entities/
-│   │   │   │   └── user.entity.ts
-│   │   │   └── dto/
-│   │   │       ├── update-user.dto.ts
-│   │   │       └── user-response.dto.ts
-│   │   │
-│   │   ├── project/                    #   Project module
-│   │   │   ├── project.module.ts
-│   │   │   ├── project.controller.ts
-│   │   │   ├── project.service.ts
-│   │   │   ├── project.service.spec.ts
-│   │   │   ├── project.repository.ts
-│   │   │   ├── entities/
-│   │   │   │   ├── project.entity.ts
-│   │   │   │   └── project-member.entity.ts
-│   │   │   ├── dto/
-│   │   │   │   ├── create-project.dto.ts
-│   │   │   │   ├── update-project.dto.ts
-│   │   │   │   ├── add-member.dto.ts
-│   │   │   │   └── project-response.dto.ts
-│   │   │   └── guards/
-│   │   │       └── project-owner.guard.ts
-│   │   │
-│   │   ├── task/                       #   Task module
-│   │   │   ├── task.module.ts
-│   │   │   ├── task.controller.ts
-│   │   │   ├── task.service.ts
-│   │   │   ├── task.service.spec.ts
-│   │   │   ├── task.repository.ts
-│   │   │   ├── entities/
-│   │   │   │   ├── task.entity.ts
-│   │   │   │   ├── task-label.entity.ts
-│   │   │   │   └── task-history.entity.ts
-│   │   │   ├── dto/
-│   │   │   │   ├── create-task.dto.ts
-│   │   │   │   ├── update-task.dto.ts
-│   │   │   │   ├── task-filter.dto.ts
-│   │   │   │   └── task-response.dto.ts
-│   │   │   └── services/
-│   │   │       ├── workflow.service.ts      # Status transition validation
-│   │   │       └── task-key.service.ts      # Task key generation
-│   │   │
-│   │   ├── comment/                    #   Comment module
-│   │   │   ├── comment.module.ts
-│   │   │   ├── comment.controller.ts
-│   │   │   ├── comment.service.ts
-│   │   │   ├── entities/
-│   │   │   │   └── comment.entity.ts
-│   │   │   └── dto/
-│   │   │       ├── create-comment.dto.ts
-│   │   │       └── comment-response.dto.ts
-│   │   │
-│   │   ├── attachment/                 #   Attachment module
-│   │   │   ├── attachment.module.ts
-│   │   │   ├── attachment.controller.ts
-│   │   │   ├── attachment.service.ts
-│   │   │   ├── entities/
-│   │   │   │   └── attachment.entity.ts
-│   │   │   └── dto/
-│   │   │       ├── presign-url.dto.ts
-│   │   │       └── attachment-response.dto.ts
-│   │   │
-│   │   ├── sprint/                     #   Sprint module
-│   │   │   ├── sprint.module.ts
-│   │   │   ├── sprint.controller.ts
-│   │   │   ├── sprint.service.ts
-│   │   │   ├── entities/
-│   │   │   │   └── sprint.entity.ts
-│   │   │   └── dto/
-│   │   │       ├── create-sprint.dto.ts
-│   │   │       └── sprint-response.dto.ts
-│   │   │
-│   │   ├── epic/                       #   Epic module
-│   │   ├── label/                      #   Label module
-│   │   ├── notification/               #   Notification module
-│   │   │   ├── notification.module.ts
-│   │   │   ├── notification.controller.ts
-│   │   │   ├── notification.service.ts
-│   │   │   ├── notification.gateway.ts  #   Socket.IO gateway
-│   │   │   └── entities/
-│   │   │       └── notification.entity.ts
-│   │   │
-│   │   └── dashboard/                  #   Dashboard/Statistics module
-│   │       ├── dashboard.module.ts
-│   │       ├── dashboard.controller.ts
-│   │       └── dashboard.service.ts
-│   │
-│   ├── gateway/                        # Socket.IO gateways
-│   │   ├── board.gateway.ts            #   Board realtime events
-│   │   └── gateway.module.ts
-│   │
-│   ├── app.module.ts                   # Root module
-│   ├── app.controller.ts               # Health check
-│   └── main.ts                         # Entry point
-│
-├── test/                               # E2E tests
-│   ├── auth.e2e-spec.ts
-│   ├── task.e2e-spec.ts
-│   ├── project.e2e-spec.ts
-│   └── jest-e2e.json
-│
-├── .env                                # Environment variables (gitignored)
-├── .env.example                        # Environment template
-├── .eslintrc.js                        # ESLint config
-├── .prettierrc                         # Prettier config
-├── nest-cli.json                       # NestJS CLI config
-├── tsconfig.json                       # TypeScript config
-├── tsconfig.build.json                 # Build TypeScript config
-├── jest.config.ts                      # Jest config
-├── package.json
-└── package-lock.json
-```
-
-### 3.1. Backend Folder Rules
-
-| Folders | Purpose | Rules |
-|---|---|---|
-| `common/` | Shared code, base classes | Does not contain business logic. Infrastructure code only |
-| `config/` | Configuration files | Each service/feature has 1 config file. Use `@nestjs/config` |
-| `database/` | Migrations & seeds | **DO NOT modify** existing migrations. Always create new |
-| `modules/` | Feature modules | 1 module per domain. Follows the NestJS module pattern |
-| `gateway/` | WebSocket gateways | Socket.IO event handlers |
-| `test/` | E2E tests | Integration tests for API endpoints |
-
----
-
-## 4. Module Creation Guidelines
-
-### 4.1. When to create a New Module
-
-Create a new module when:
-
-- [yes] Clear **New Domain** (eg: Sprint, Epic, Label)
-- [yes] **There is a separate entity/table** in the database
-- [yes] **Have separate API endpoints** (separate controller)
-- [yes] **Business logic is separate** and can be developed independently
-
-### 4.2. When Is Extend Module Available?
-
-Extend an existing module when:
-
-- [yes] Feature **depends closely** on the current module
-- [yes] No separate entity/table
-- [yes] Only add **new endpoints** to existing resources
-- [yes] Simple logic, no need to separate services
-
-### 4.3. For example Decision
-
-| Features | Decision | Reason |
-|---|---|---|
-| Task History | [no] Do not create new modules | Closely tied to Task, just a sub-feature |
-| Sprint | [yes] Create new module | Has its own entity, separate API, complex logic |
-| Task Labels (assign) | [no] Extend Task module | Just a relationship, simple logic |
-| Label CRUD | [yes] Create new module | Has its own entity, its own CRUD API |
-| Workflow Validation | [no] Create service in Task module | The logic is complex but belongs to Task domain |
-| Dashboard | [yes] Create new module | Cross-domain aggregation, private API |
-
-### 4.4. Module Creation Checklist
-
-When creating a new module, **REQUIRED** to create all the following files:
-
-```
-modules/new-module/
-├── new-module.module.ts # [yes] Required
-├── new-module.controller.ts # [yes] Required (if API is available)
-├── new-module.service.ts # [yes] Required
-├── new-module.service.spec.ts # [yes] Required (unit test)
-├── new-module.repository.ts # ⚡ If there are custom queries
-├── entities/
-│ └── new-module.entity.ts # [yes] Required (if there is a table)
-├── dto/
-│ ├── create-new-module.dto.ts # [yes] Required (if POST occurs)
-│ ├── update-new-module.dto.ts # ⚡ If there is PATCH
-│ └── new-module-response.dto.ts # [yes] Required
-└── guards/ # ⚡ If permission is needed, check separately
-    └── new-module.guard.ts
-```
-
----
-
-## 5. Shared Code Rules
-
-### 5.1. When to put code in `common/`
-
-- **Utilities** are used by >= 2 modules.
-- **Base classes** (BaseEntity, BaseRepository).
-- **Guards, Filters, Interceptors, Pipes** are shared.
-- **Shared DTOs** (PaginationDto, ApiResponse).
-- **Interfaces** are shared (AuthUser).
-
-### 5.2. When NOT to put code in `common/`
-
-- [no] Business logic specific to a module -> placed in that module.
-- [no] Types/interfaces are only used by one module -> placed in that module.
-- [no] Guards only need 1 module -> put in that module.
-
-### 5.3. Frontend Shared Components Rules
-
-```
-components/
-├── common/ # UI primitives, not tied to business domain
-│                # VD: LoadingSpinner, ConfirmModal, EmptyState
-├── task/ # Task-related components used on >= 2 pages
-│                # VD: TaskCard, TaskStatusBadge, TaskPriorityIcon
-├── project/     # Project-related shared components
-│                # VD: ProjectSelect, ProjectAvatar
-└── user/        # User-related shared components
-                 # VD: UserAvatar, UserSelect, UserMention
-```
-
-**Rules**:
-- Components are only used on **1 page** -> placed in `pages/<page>/components/`.
-- Component used in **>= 2 pages** -> move to `components/<domain>/`.
-- Component **not attached to domain** (generic UI) -> placed in `components/common/`.
-
----
-
-## 6. Path Aliases
-
-### 6.1. Frontend (Vite)
-
-```typescript
-// vite.config.ts
-export default defineConfig({
-  resolve: {
-    alias: {
-      '@': path.resolve(__dirname, './src'),
-    },
-  },
-});
-
-// tsconfig.json
+```json
 {
-  "compilerOptions": {
-    "paths": {
-      "@/*": ["./src/*"]
-    }
+  "name": "project-management-system",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "concurrently \"npm run start:dev --workspace=@pms/api\" \"npm run dev --workspace=@pms/web\"",
+    "dev": "npm run start",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces",
+    "test": "npm run test --workspaces",
+    "format": "prettier --write \"{apps,packages,docs,rules,tickets}/**/*.{ts,tsx,js,json,md,css}\""
   }
 }
 ```
 
-Usage:
-```typescript
-import { TaskCard } from '@/components/task/TaskCard';
-import { useAuth } from '@/hooks/useAuth';
-import { Task } from '@/types/task.types';
+Workspace package names:
+
+| Workspace | Package name |
+|---|---|
+| `apps/api` | `@pms/api` |
+| `apps/web` | `@pms/web` |
+| `packages/config` | `@pms/config` |
+| `packages/contracts` | `@pms/contracts` |
+| `packages/utils` | `@pms/utils` |
+
+---
+
+## 3. Shared Packages
+
+### `packages/config`
+
+Use this package for shared configuration that both apps need.
+
+```text
+packages/config/
+├── src/
+│   ├── app.config.ts              # app name, version, route defaults
+│   ├── env.schema.ts              # shared env names and validation helpers
+│   ├── api.config.ts              # API prefix, public API paths
+│   ├── realtime.config.ts         # socket namespace, event room prefixes
+│   ├── upload.config.ts           # shared upload limits/types for UI + API validation
+│   └── index.ts
+├── package.json
+└── tsconfig.json
 ```
 
-### 6.2. Backend (NestJS)
+Rules:
+
+- No secrets in `packages/config`.
+- No environment-specific values hardcoded in `packages/config`.
+- Runtime env values are still read by each app, but names/defaults/schemas can be shared.
+- Config must be tree-shakeable and safe to import in the browser.
+
+### `packages/contracts`
+
+Use this package for stable cross-app contracts.
+
+```text
+packages/contracts/
+├── src/
+│   ├── api/
+│   ├── auth/
+│   ├── users/
+│   ├── projects/
+│   ├── tasks/
+│   ├── notifications/
+│   ├── realtime/
+│   └── index.ts
+├── package.json
+└── tsconfig.json
+```
+
+Rules:
+
+- Export TypeScript interfaces/types only.
+- Do not import NestJS, React, TypeORM, or browser-only libraries.
+- Realtime event names and payload types must be defined here.
+
+---
+
+## 4. Backend Structure - `apps/api`
+
+```text
+apps/api/
+├── src/
+│   ├── main.ts
+│   ├── app.module.ts
+│   ├── common/
+│   ├── config/
+│   ├── database/
+│   │   ├── data-source.ts
+│   │   ├── migrations/
+│   │   └── seeds/
+│   ├── realtime/
+│   │   ├── realtime.module.ts
+│   │   ├── realtime.gateway.ts
+│   │   ├── redis-io.adapter.ts
+│   │   ├── rooms/
+│   │   ├── presence/
+│   │   └── events/
+│   └── modules/
+│       ├── auth/
+│       ├── users/
+│       ├── projects/
+│       ├── members/
+│       ├── tasks/
+│       ├── comments/
+│       ├── attachments/
+│       ├── workflow/
+│       ├── sprints/
+│       ├── epics/
+│       ├── labels/
+│       ├── notifications/
+│       ├── dashboard/
+│       └── health/
+├── test/
+├── Dockerfile
+├── nest-cli.json
+├── package.json
+├── tsconfig.json
+└── tsconfig.build.json
+```
+
+Backend rules:
+
+- NestJS source must stay under `apps/api/src`.
+- Domain modules live under `apps/api/src/modules`.
+- Socket.IO gateway, rooms, presence, and event fanout live under `apps/api/src/realtime`.
+- TypeORM migrations live under `apps/api/src/database/migrations`.
+- API can import from `@pms/config`, `@pms/contracts`, and `@pms/utils`.
+- API must not import from `@pms/web`.
+
+---
+
+## 5. Frontend Structure - `apps/web`
+
+```text
+apps/web/
+├── public/
+├── src/
+│   ├── app/
+│   │   ├── App.tsx
+│   │   ├── providers/
+│   │   └── routes/
+│   ├── shell/
+│   │   ├── WorkspaceShell/
+│   │   ├── WorkspaceSwitcher/
+│   │   ├── ChannelSidebar/
+│   │   ├── MemberPanel/
+│   │   └── CommandPalette/
+│   ├── features/
+│   │   ├── auth/
+│   │   ├── projects/
+│   │   ├── members/
+│   │   ├── board/
+│   │   ├── tasks/
+│   │   ├── comments/
+│   │   ├── attachments/
+│   │   ├── workflow/
+│   │   ├── sprints/
+│   │   ├── epics/
+│   │   ├── labels/
+│   │   ├── notifications/
+│   │   └── dashboard/
+│   ├── shared/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── realtime/
+│   │   ├── stores/
+│   │   ├── types/
+│   │   └── utils/
+│   ├── styles/
+│   └── main.tsx
+├── Dockerfile
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
+
+Frontend rules:
+
+- React source must stay under `apps/web/src`.
+- Persistent app layout lives under `apps/web/src/shell`.
+- Business feature slices live under `apps/web/src/features`.
+- Shared frontend-only UI infrastructure lives under `apps/web/src/shared`.
+- Web can import from `@pms/config`, `@pms/contracts`, and `@pms/utils`.
+- Web must not import from `@pms/api`.
+
+---
+
+## 6. TypeScript Path Aliases
+
+Root `tsconfig.base.json`:
 
 ```jsonc
-// tsconfig.json
 {
   "compilerOptions": {
+    "baseUrl": ".",
     "paths": {
-      "@common/*": ["./src/common/*"],
-      "@config/*": ["./src/config/*"],
-      "@modules/*": ["./src/modules/*"]
+      "@pms/config": ["packages/config/src/index.ts"],
+      "@pms/config/*": ["packages/config/src/*"],
+      "@pms/contracts": ["packages/contracts/src/index.ts"],
+      "@pms/contracts/*": ["packages/contracts/src/*"],
+      "@pms/utils": ["packages/utils/src/index.ts"],
+      "@pms/utils/*": ["packages/utils/src/*"]
     }
   }
 }
 ```
 
-Usage:
-```typescript
-import { CurrentUser } from '@common/decorators/current-user.decorator';
-import { JwtAuthGuard } from '@common/guards/jwt-auth.guard';
-import { TaskService } from '@modules/task/task.service';
+`apps/api/tsconfig.json` may add:
+
+```jsonc
+{
+  "compilerOptions": {
+    "paths": {
+      "@api/*": ["src/*"],
+      "@common/*": ["src/common/*"],
+      "@modules/*": ["src/modules/*"],
+      "@realtime/*": ["src/realtime/*"]
+    }
+  }
+}
+```
+
+`apps/web/tsconfig.json` may add:
+
+```jsonc
+{
+  "compilerOptions": {
+    "paths": {
+      "@app/*": ["src/app/*"],
+      "@shell/*": ["src/shell/*"],
+      "@features/*": ["src/features/*"],
+      "@shared/*": ["src/shared/*"]
+    }
+  }
+}
 ```
 
 ---
 
-## 7. Environment Files
+## 7. Module and Feature Creation Checklist
 
-```
-.env                    # Local development (GITIGNORED)
-.env.example            # Template with all required vars (COMMITTED)
-.env.test               # Test environment (GITIGNORED)
-.env.production         # Production vars (GITIGNORED, managed by CI/CD)
-```
+Backend module checklist:
 
-### 7.1. .env.example Template
+- [ ] Create files under `apps/api/src/modules/<domain>`
+- [ ] Add module, controller, service, DTOs, tests
+- [ ] Add entities and migrations if schema changes are required
+- [ ] Export domain events through contracts when frontend/realtime needs them
+- [ ] Use shared config from `@pms/config` when config is shared
 
-```bash
-# Application
-NODE_ENV=development
-PORT=3000
-API_PREFIX=api/v1
+Frontend feature checklist:
 
-# Database
-DB_HOST=localhost
-DB_PORT=5432
-DB_USERNAME=postgres
-DB_PASSWORD=
-DB_DATABASE=pms_dev
+- [ ] Create files under `apps/web/src/features/<domain>`
+- [ ] Add API client and React Query hooks
+- [ ] Add UI components and route/channel integration
+- [ ] Add realtime subscription when the feature needs live updates
+- [ ] Use shared contracts from `@pms/contracts`
 
-# Redis
-REDIS_HOST=localhost
-REDIS_PORT=6379
+Shared package checklist:
 
-# JWT
-JWT_ACCESS_SECRET=
-JWT_ACCESS_EXPIRY=15m
-JWT_REFRESH_SECRET=
-JWT_REFRESH_EXPIRY=7d
-
-# AWS S3
-AWS_REGION=
-AWS_ACCESS_KEY_ID=
-AWS_SECRET_ACCESS_KEY=
-S3_BUCKET_NAME=
-S3_PRESIGNED_URL_EXPIRY=300
-
-# CORS
-CORS_ORIGINS=http://localhost:5173
-
-# Frontend
-VITE_API_URL=http://localhost:3000/api/v1
-VITE_SOCKET_URL=http://localhost:3000
-```
+- [ ] Keep shared packages framework-agnostic
+- [ ] Do not import React, NestJS, TypeORM, or Node-only APIs in browser-safe packages
+- [ ] Do not put business logic in `packages/config`
+- [ ] Add tests for non-trivial utilities

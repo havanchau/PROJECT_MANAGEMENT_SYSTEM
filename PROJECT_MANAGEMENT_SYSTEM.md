@@ -20,6 +20,14 @@ members, sprints, workflows and real-time project progress tracking.
 
 # 2. Technology Stack
 
+## Monorepo
+* npm workspaces
+* `apps/api` - NestJS backend application
+* `apps/web` - React frontend application
+* `packages/config` - shared configuration constants and env schemas used by both apps
+* `packages/contracts` - shared API and realtime TypeScript contracts
+* Root `npm start` starts both API and Web in development mode
+
 ## Frontend
 * ReactJS + TypeScript
 * Ant Design
@@ -510,15 +518,15 @@ board:unsubscribe     { projectId }
 
 ## Docker Services
 ```
-frontend    (React build served by Nginx)
-backend     (NestJS)
+web         (React build from apps/web served by Nginx)
+api         (NestJS app from apps/api)
 postgres
 redis
 nginx       (reverse proxy)
 ```
 
 ### Checklist
-* [ ] Dockerfile for frontend & backend
+* [ ] Dockerfile for `apps/web` and `apps/api`
 * [ ] docker-compose.yml (dev + prod)
 * [ ] .env management (no commit secrets)
 * [ ] GitHub Actions CI: lint -> test -> build -> deploy
@@ -530,9 +538,12 @@ nginx       (reverse proxy)
 # 11. Development Roadmap
 
 ## Phase 0 - Infrastructure Setup (prerequisite)
+* [ ] Monorepo with `apps/api`, `apps/web`, and shared packages
+* [ ] Root start script starts API and Web together
+* [ ] Shared config package for API and Web
 * [ ] Docker Compose (postgres, redis)
-* [ ] NestJS boilerplate + TypeORM config
-* [ ] React boilerplate + Ant Design + React Query
+* [ ] NestJS boilerplate in `apps/api` + TypeORM config
+* [ ] React boilerplate in `apps/web` + Ant Design + React Query
 * [ ] S3 bucket + IAM policy + Presigned URL flow
 * [ ] Basic CI/CD pipeline
 

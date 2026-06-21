@@ -13,7 +13,7 @@
 
 ## Description
 
-Initialize the NestJS project with TypeScript strict mode in the `backend/` directory. Full configuration of basic components includes:
+Initialize the NestJS project with TypeScript strict mode in the `apps/api` workspace. Full configuration of basic components includes:
 
 1. **ESLint + Prettier**: Ensure consistent code quality and formatting
 2. **Module structure**: Organize folders according to NestJS's modules pattern
@@ -35,7 +35,8 @@ The goal is to create a solid foundation on which all future modules will build.
 - [ ] ConfigModule is setup with `.env` validation (using Joi schema)
 - [ ] Custom HttpExceptionFilter returns format: `{ statusCode, message, error, timestamp, path }`
 - [ ] Response interceptor wraps all successful responses into format: `{ statusCode, message, data }`
-- [ ] `npm run dev` successfully started the server on port from env variable
+- [ ] `npm run start:dev --workspace=@pms/api` successfully starts the server on port from env variable
+- [ ] `apps/api` imports shared config/contracts through `@pms/config` and `@pms/contracts`
 - [ ] `npm run build` creates a production build without errors
 - [ ] Health check endpoint `GET /health` returns `{ status: 'ok' }`
 
@@ -99,21 +100,21 @@ app.useGlobalPipes(new ValidationPipe({
 
 | Action | File Path |
 |--------|-----------|
-| Create | `backend/package.json` |
-| Create | `backend/tsconfig.json` |
-| Create | `backend/tsconfig.build.json` |
-| Create | `backend/.eslintrc.js` |
-| Create | `backend/.prettierrc` |
-| Create | `backend/nest-cli.json` |
-| Create | `backend/src/main.ts` |
-| Create | `backend/src/app.module.ts` |
-| Create | `backend/src/app.controller.ts` (health check) |
-| Create | `backend/src/config/configuration.ts` |
-| Create | `backend/src/config/env.validation.ts` |
-| Create | `backend/src/common/filters/http-exception.filter.ts` |
-| Create | `backend/src/common/interceptors/transform.interceptor.ts` |
-| Create | `backend/src/common/interfaces/api-response.interface.ts` |
-| Create | `backend/src/common/dto/pagination.dto.ts` |
+| Create | `apps/api/package.json` |
+| Create | `apps/api/tsconfig.json` |
+| Create | `apps/api/tsconfig.build.json` |
+| Create | `apps/api/.eslintrc.js` |
+| Create | `apps/api/.prettierrc` |
+| Create | `apps/api/nest-cli.json` |
+| Create | `apps/api/src/main.ts` |
+| Create | `apps/api/src/app.module.ts` |
+| Create | `apps/api/src/app.controller.ts` (health check) |
+| Create | `apps/api/src/config/configuration.ts` |
+| Create | `apps/api/src/config/env.validation.ts` |
+| Create | `apps/api/src/common/filters/http-exception.filter.ts` |
+| Create | `apps/api/src/common/interceptors/transform.interceptor.ts` |
+| Create | `apps/api/src/common/interfaces/api-response.interface.ts` |
+| Create | `apps/api/src/common/dto/pagination.dto.ts` |
 
 ---
 

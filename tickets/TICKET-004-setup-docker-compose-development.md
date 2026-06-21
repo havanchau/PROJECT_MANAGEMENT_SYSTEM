@@ -13,7 +13,7 @@
 
 ## Description
 
-Create Docker Compose configuration for development environment including services: PostgreSQL and Redis. This configuration allows developers to quickly initialize all infrastructure dependencies without manual installation.
+Create Docker Compose configuration for the development environment including infrastructure services PostgreSQL and Redis. The API and Web apps run from the root workspace with `npm start`, while Docker Compose provides their dependencies.
 
 Includes:
 - `docker-compose.yml` - base configuration for all environments
@@ -26,6 +26,7 @@ Includes:
 ## Acceptance Criteria
 
 - [ ] `docker-compose up -d` started PostgreSQL and Redis successfully
+- [ ] Running `npm start` from the root starts `apps/api` and `apps/web` against Docker services
 - [ ] PostgreSQL accessible at `localhost:5432` with database, user, password from env
 - [ ] Redis accessible at `localhost:6379`
 - [ ] Data is persisted via Docker volumes (no data is lost when restarting containers)
@@ -87,12 +88,12 @@ DB_PASSWORD=postgres
 REDIS_HOST=localhost
 REDIS_PORT=6379
 
-# Backend
-BACKEND_PORT=3001
+# API
+API_PORT=3001
 JWT_SECRET=your-jwt-secret-here
 JWT_REFRESH_SECRET=your-refresh-secret-here
 
-# Frontend
+# Web
 VITE_API_URL=http://localhost:3001/api/v1
 
 # AWS S3
