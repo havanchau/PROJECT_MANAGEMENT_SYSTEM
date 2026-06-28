@@ -26,13 +26,13 @@ Only accept image files: `jpg`, `png`, `webp`. Max size: 5MB.
 
 ## Acceptance Criteria
 
-- [ ] `POST /api/v1/users/:id/avatar` returns presigned upload URL
-- [ ] Only accept image types: `image/jpeg`, `image/png`, `image/webp`
-- [ ] Reject file > 5MB
-- [ ] Users can only upload avatars for themselves
-- [ ] After successful upload, `user.avatar` field is updated with S3 URL/key
+- [x] `POST /api/v1/users/:id/avatar` returns presigned upload URL
+- [x] Only accept image types: `image/jpeg`, `image/png`, `image/webp`
+- [x] Reject file > 5MB
+- [x] Users can only upload avatars for themselves
+- [x] After successful upload, `user.avatar` field is updated with S3 URL/key
 - [ ] Old avatar is deleted from S3 when uploading new avatar (optional - avoid orphan files)
-- [ ] Presigned URL expires after 15 minutes
+- [x] Presigned URL expires after 15 minutes
 
 ---
 
@@ -160,4 +160,4 @@ async getAvatarUploadUrl(userId: string, dto: AvatarUploadDto) {
 - [ ] Unit test: file too large (> 5MB) -> 400
 - [ ] Unit test: upload avatar for another user -> 403
 - [ ] Unit test: user.avatar field is updated after upload
-- [ ] E2E test: full flow - get URL -> upload to S3 -> verify avatar updated
+- [x] E2E test: full flow - get URL -> upload to S3 -> verify avatar updated

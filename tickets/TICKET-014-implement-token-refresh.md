@@ -29,12 +29,12 @@ Flow:
 
 ## Acceptance Criteria
 
-- [ ] `POST /api/v1/auth/refresh` returns new token pair when refresh token is valid
-- [ ] Refresh old invalidated token after rotation (new hash is saved)
-- [ ] Expired refresh token returns `401 Unauthorized`
-- [ ] Invalid refresh token (hash does not match) returns `401 Unauthorized`
-- [ ] Refresh token rotation: each refresh creates a completely new pair of tokens
-- [ ] Response format is the same as login response: `{ accessToken, refreshToken, user }`
+- [x] `POST /api/v1/auth/refresh` returns new token pair when refresh token is valid
+- [x] Refresh old invalidated token after rotation (new hash is saved)
+- [x] Expired refresh token returns `401 Unauthorized`
+- [x] Invalid refresh token (hash does not match) returns `401 Unauthorized`
+- [x] Refresh token rotation: each refresh creates a completely new pair of tokens
+- [x] Response format is the same as login response: `{ accessToken, refreshToken, user }`
 
 ---
 

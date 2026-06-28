@@ -21,20 +21,20 @@ After successful registration, redirect the user to the Login page with a succes
 
 ## Acceptance Criteria
 
-- [ ] RegisterPage component renders with Ant Design Form
-- [ ] Fields: Name, Email, Password, Confirm Password
-- [ ] Client-side validation:
-- [ ] Name: required, 2-100 characters
-  - [ ] Email: required, valid email format
-- [ ] Password: required, min 8 characters, at least 1 uppercase, 1 number
-- [ ] Confirm Password: required, must match Password
+- [x] RegisterPage component renders with Ant Design Form
+- [x] Fields: Name, Email, Password, Confirm Password
+- [x] Client-side validation:
+- [x] Name: required, 2-100 characters
+  - [x] Email: required, valid email format
+- [x] Password: required, min 8 characters, at least 1 uppercase, 1 number
+- [x] Confirm Password: required, must match Password
 - [ ] Password strength indicator (optional: weak/medium/strong)
-- [ ] Loading state while calling API
-- [ ] Displays error messages from the API (e.g. "Email already exists")
-- [ ] Link "Already have an account? Sign In" navigates to `/login`
-- [ ] After successful registration -> redirect to `/login` with success notification
-- [ ] Responsive design
-- [ ] Form submit with Enter key
+- [x] Loading state while calling API
+- [x] Displays error messages from the API (e.g. "Email already exists")
+- [x] Link "Already have an account? Sign In" navigates to `/login`
+- [x] After successful registration -> redirect to `/login` with success notification
+- [x] Responsive design
+- [x] Form submit with Enter key
 
 ---
 

@@ -26,15 +26,15 @@ Includes validation configuration for file type and file size.
 
 ## Acceptance Criteria
 
-- [ ] S3 module created with `S3Service` exportable
-- [ ] Generate presigned PUT URL for upload (expiry: 15 minutes)
-- [ ] Generate presigned GET URL for download (expiry: 1 hour)
-- [ ] Configuration from environment variables: bucket name, region, credentials
-- [ ] File type validation: whitelist allowed MIME types (configurable)
-- [ ] File size validation: configurable max size (default 25MB)
-- [ ] IAM policy documentation for S3 bucket access
-- [ ] Generate unique file key (UUID-based) to avoid filename conflicts
-- [ ] Support for subfolder structure: `avatars/`, `attachments/`, etc.
+- [x] S3 module created with `S3Service` exportable
+- [x] Generate presigned PUT URL for upload (expiry: 15 minutes)
+- [x] Generate presigned GET URL for download (expiry: 1 hour)
+- [x] Configuration from environment variables: bucket name, region, credentials
+- [x] File type validation: whitelist allowed MIME types (configurable)
+- [x] File size validation: configurable max size (default 25MB)
+- [x] IAM policy documentation for S3 bucket access
+- [x] Generate unique file key (UUID-based) to avoid filename conflicts
+- [x] Support for subfolder structure: `avatars/`, `attachments/`, etc.
 
 ---
 

@@ -26,22 +26,22 @@ Key features:
 
 ## Acceptance Criteria
 
-- [ ] `POST /api/v1/projects` - create new project
-- [ ] Auto-generate project key from name (or accept custom key)
-  - [ ] Validate key uniqueness
-- [ ] Automatically add creator as PM in project_members
-- [ ] `GET /api/v1/projects` - list of projects of which the current user is a member
-- [ ] Support pagination
-  - [ ] Include member count in response
-- [ ] `GET /api/v1/projects/:id` - get project detail
-  - [ ] Include owner info, member count
-- [ ] User must be a member of the project (or admin)
-- [ ] `PATCH /api/v1/projects/:id` - update project (name, description)
-- [ ] Only PM or Admin
-- [ ] `DELETE /api/v1/projects/:id` - soft delete project
-- [ ] Admin only
-- [ ] Soft delete: add `deleted_at` column (or `is_deleted` flag)
-- [ ] ProjectModule, ProjectController, ProjectService are created with correct patterns
+- [x] `POST /api/v1/projects` - create new project
+- [x] Auto-generate project key from name (or accept custom key)
+  - [x] Validate key uniqueness
+- [x] Automatically add creator as PM in project_members
+- [x] `GET /api/v1/projects` - list of projects of which the current user is a member
+- [x] Support pagination
+  - [x] Include member count in response
+- [x] `GET /api/v1/projects/:id` - get project detail
+  - [x] Include owner info, member count
+- [x] User must be a member of the project (or admin)
+- [x] `PATCH /api/v1/projects/:id` - update project (name, description)
+- [x] Only PM or Admin
+- [x] `DELETE /api/v1/projects/:id` - soft delete project
+- [x] Admin only
+- [x] Soft delete: add `deleted_at` column (or `is_deleted` flag)
+- [x] ProjectModule, ProjectController, ProjectService are created with correct patterns
 
 ---
 

@@ -25,14 +25,14 @@ Includes:
 
 ## Acceptance Criteria
 
-- [ ] GitHub Actions workflow file created at `.github/workflows/ci.yml`
-- [ ] Pipeline runs automatically when creating a PR to `develop` or `main`
-- [ ] Backend pipeline: install -> lint -> test -> build (only runs when `backend/` changes)
-- [ ] Frontend pipeline: install -> lint -> test -> build (only runs when `frontend/` changes)
-- [ ] `node_modules` is cached between runs (reduces install time)
-- [ ] Pipeline fails if lint has errors
-- [ ] Pipeline fails if tests fail
-- [ ] Pipeline fails if build fails
+- [x] GitHub Actions workflow file created at `.github/workflows/ci.yml`
+- [x] Pipeline runs automatically when creating a PR to `develop` or `main`
+- [x] Backend pipeline: install -> lint -> test -> build (only runs when `backend/` changes)
+- [x] Frontend pipeline: install -> lint -> test -> build (only runs when `frontend/` changes)
+- [x] `node_modules` is cached between runs (reduces install time)
+- [x] Pipeline fails if lint has errors
+- [x] Pipeline fails if tests fail
+- [x] Pipeline fails if build fails
 - [ ] Status checks are displayed on the PR page
 
 ---

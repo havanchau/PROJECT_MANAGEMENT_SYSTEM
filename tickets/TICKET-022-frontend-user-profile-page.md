@@ -24,16 +24,16 @@ Create a User Profile page that allows users to view and edit personal informati
 
 ## Acceptance Criteria
 
-- [ ] Profile page displays: avatar, name, email, role, account creation date
-- [ ] Avatar is displayed in circle format, click to upload a new avatar
+- [x] Profile page displays: avatar, name, email, role, account creation date
+- [x] Avatar is displayed in circle format, click to upload a new avatar
 - [ ] Avatar upload: select file -> preview -> upload to S3 -> update UI
-- [ ] Edit name: inline edit or modal form
-- [ ] Change password form: current password, new password, confirm new password
-- [ ] Validation for change password: same rules as registration
-- [ ] Success/error notifications using Ant Design message
-- [ ] Loading states for all async operations
-- [ ] Responsive layout
-- [ ] Breadcrumb navigation: Home > Profile
+- [x] Edit name: inline edit or modal form
+- [x] Change password form: current password, new password, confirm new password
+- [x] Validation for change password: same rules as registration
+- [x] Success/error notifications using Ant Design message
+- [x] Loading states for all async operations
+- [x] Responsive layout
+- [x] Breadcrumb navigation: Home > Profile
 
 ---
 

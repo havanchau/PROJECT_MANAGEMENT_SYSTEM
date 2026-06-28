@@ -28,17 +28,17 @@ The goal is to create a solid foundation on which all future modules will build.
 
 ## Acceptance Criteria
 
-- [ ] NestJS project is initialized with TypeScript strict mode (`strict: true` in tsconfig.json)
-- [ ] ESLint + Prettier is configured and runs without errors on the current codebase
-- [ ] Directory structure according to pattern: `src/modules/`, `src/common/`, `src/config/`, `src/database/`
-- [ ] `app.module.ts` configured with global ValidationPipe (whitelist, forbidNonWhitelisted, transform)
-- [ ] ConfigModule is setup with `.env` validation (using Joi schema)
-- [ ] Custom HttpExceptionFilter returns format: `{ statusCode, message, error, timestamp, path }`
-- [ ] Response interceptor wraps all successful responses into format: `{ statusCode, message, data }`
-- [ ] `npm run start:dev --workspace=@pms/api` successfully starts the server on port from env variable
-- [ ] `apps/api` imports shared config/contracts through `@pms/config` and `@pms/contracts`
-- [ ] `npm run build` creates a production build without errors
-- [ ] Health check endpoint `GET /health` returns `{ status: 'ok' }`
+- [x] NestJS project is initialized with TypeScript strict mode (`strict: true` in tsconfig.json)
+- [x] ESLint + Prettier is configured and runs without errors on the current codebase
+- [x] Directory structure according to pattern: `src/modules/`, `src/common/`, `src/config/`, `src/database/`
+- [x] `app.module.ts` configured with global ValidationPipe (whitelist, forbidNonWhitelisted, transform)
+- [x] ConfigModule is setup with `.env` validation (using Joi schema)
+- [x] Custom HttpExceptionFilter returns format: `{ statusCode, message, error, timestamp, path }`
+- [x] Response interceptor wraps all successful responses into format: `{ statusCode, message, data }`
+- [x] `npm run start:dev --workspace=@pms/api` successfully starts the server on port from env variable
+- [x] `apps/api` imports shared config/contracts through `@pms/config` and `@pms/contracts`
+- [x] `npm run build` creates a production build without errors
+- [x] Health check endpoint `GET /health` returns `{ status: 'ok' }`
 
 ---
 

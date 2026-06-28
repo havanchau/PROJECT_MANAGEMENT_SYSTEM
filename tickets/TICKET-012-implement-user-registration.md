@@ -27,17 +27,17 @@ Registration flow:
 
 ## Acceptance Criteria
 
-- [ ] `POST /api/v1/auth/register` successfully created a new user
-- [ ] `RegisterDto` validation:
-- [ ] `name`: required, 2-100 characters
-  - [ ] `email`: required, valid email format
-- [ ] `password`: required, min 8 characters, at least 1 uppercase, 1 number
-- [ ] Password is hashed using bcrypt with 10 salt rounds
-- [ ] Duplicate email returns `409 Conflict` with clear message
-- [ ] Response does NOT contain a password field
-- [ ] Response format: `{ statusCode: 201, message: 'User registered successfully', data: { user } }`
-- [ ] Validation errors returns `400 Bad Request` with details of each error field
-- [ ] AuthModule, AuthController, AuthService are created according to NestJS patterns
+- [x] `POST /api/v1/auth/register` successfully created a new user
+- [x] `RegisterDto` validation:
+- [x] `name`: required, 2-100 characters
+  - [x] `email`: required, valid email format
+- [x] `password`: required, min 8 characters, at least 1 uppercase, 1 number
+- [x] Password is hashed using bcrypt with 10 salt rounds
+- [x] Duplicate email returns `409 Conflict` with clear message
+- [x] Response does NOT contain a password field
+- [x] Response format: `{ statusCode: 201, message: 'User registered successfully', data: { user } }`
+- [x] Validation errors returns `400 Bad Request` with details of each error field
+- [x] AuthModule, AuthController, AuthService are created according to NestJS patterns
 
 ---
 

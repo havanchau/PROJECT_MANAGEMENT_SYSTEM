@@ -26,14 +26,14 @@ Rules:
 
 ## Acceptance Criteria
 
-- [ ] Auto-generate key from project name: "My Project" -> "MP"
-- [ ] Single word: "Backend" -> "BAC"
-- [ ] Handle special characters: "My Awesome-Project" -> "MAP"
-- [ ] Handle conflicts: if "MP" already exists -> try "MP1", "MP2", ...
-- [ ] Custom key validated: uppercase letters and numbers only, 2-10 characters
-- [ ] Custom key must also be unique
-- [ ] Key generation is deterministic - same input gives same output (except conflict resolution)
-- [ ] Edge cases handled: empty words, numbers in name, unicode characters
+- [x] Auto-generate key from project name: "My Project" -> "MP"
+- [x] Single word: "Backend" -> "BAC"
+- [x] Handle special characters: "My Awesome-Project" -> "MAP"
+- [x] Handle conflicts: if "MP" already exists -> try "MP1", "MP2", ...
+- [x] Custom key validated: uppercase letters and numbers only, 2-10 characters
+- [x] Custom key must also be unique
+- [x] Key generation is deterministic - same input gives same output (except conflict resolution)
+- [x] Edge cases handled: empty words, numbers in name, unicode characters
 
 ---
 
@@ -112,13 +112,13 @@ export function isValidProjectKey(key: string): boolean {
 
 ## Testing Requirements
 
-- [ ] Unit test: "My Project" -> "MP"
-- [ ] Unit test: "Backend" -> "BAC"
-- [ ] Unit test: "A" -> "AX" (padded to minimum 2)
-- [ ] Unit test: "My Awesome Project" -> "MAP"
-- [ ] Unit test: "my-project" -> "MP" (handle hyphens)
+- [x] Unit test: "My Project" -> "MP"
+- [x] Unit test: "Backend" -> "BAC"
+- [x] Unit test: "A" -> "AX" (padded to minimum 2)
+- [x] Unit test: "My Awesome Project" -> "MAP"
+- [x] Unit test: "my-project" -> "MP" (handle hyphens)
 - [ ] Unit test: "A Very Long Project Name With Many Words" -> "AVLPNWM" (truncated to 10 max)
 - [ ] Unit test: conflict resolution - "MP" exists -> returns "MP1"
-- [ ] Unit test: custom key validation - "AB" valid, "ab" invalid, "A" invalid (too short)
-- [ ] Unit test: empty name -> throw error
-- [ ] Unit test: name with only special chars -> throw error
+- [x] Unit test: custom key validation - "AB" valid, "ab" invalid, "A" invalid (too short)
+- [x] Unit test: empty name -> throw error
+- [x] Unit test: name with only special chars -> throw error

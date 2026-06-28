@@ -26,14 +26,14 @@ Create:
 
 ## Acceptance Criteria
 
-- [ ] `RolesGuard` checks user roles from the JWT payload against required roles on the route
-- [ ] `@Roles('admin')` decorator restrict route to admin only
-- [ ] `@Roles('admin', 'user')` decorator allows both roles
-- [ ] Route does not have `@Roles()` decorator -> allows all authenticated users
-- [ ] `@CurrentUser()` decorator returns user object from `request.user`
-- [ ] User does not have sufficient permissions returns `403 Forbidden`
-- [ ] RolesGuard works in conjunction with JwtAuthGuard (must authenticate first)
-- [ ] Guards can be applied at both controller level and method level
+- [x] `RolesGuard` checks user roles from the JWT payload against required roles on the route
+- [x] `@Roles('admin')` decorator restrict route to admin only
+- [x] `@Roles('admin', 'user')` decorator allows both roles
+- [x] Route does not have `@Roles()` decorator -> allows all authenticated users
+- [x] `@CurrentUser()` decorator returns user object from `request.user`
+- [x] User does not have sufficient permissions returns `403 Forbidden`
+- [x] RolesGuard works in conjunction with JwtAuthGuard (must authenticate first)
+- [x] Guards can be applied at both controller level and method level
 
 ---
 
@@ -126,4 +126,4 @@ export class AdminController {
 - [ ] Unit test `CurrentUser`: returns full user object
 - [ ] Unit test `CurrentUser('id')`: returns specific field
 - [ ] E2E test: admin route with admin user -> 200
-- [ ] E2E test: admin route with normal user -> 403
+- [x] E2E test: admin route with normal user -> 403

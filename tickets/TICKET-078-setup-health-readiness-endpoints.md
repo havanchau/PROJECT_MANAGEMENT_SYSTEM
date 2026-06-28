@@ -25,14 +25,14 @@ Distinguish:
 
 ## Acceptance Criteria
 
-- [ ] `GET /health` returns `200 OK` if the process is alive
-- [ ] `GET /health/live` returns simple, DB/Redis-independent liveness
-- [ ] `GET /health/ready` checks for PostgreSQL and Redis connectivity
-- [ ] `GET /health/details` returns detailed status for admin/internal usage
-- [ ] Health response has `status`, `timestamp`, `uptime`, `version`, `environment`
-- [ ] Readiness returns non-2xx if DB or Redis is not available
-- [ ] Endpoint does not expose secrets, connection strings, stack traces
-- [ ] Docker healthcheck uses `/health/ready`
+- [x] `GET /health` returns `200 OK` if the process is alive
+- [x] `GET /health/live` returns simple, DB/Redis-independent liveness
+- [x] `GET /health/ready` checks for PostgreSQL and Redis connectivity
+- [x] `GET /health/details` returns detailed status for admin/internal usage
+- [x] Health response has `status`, `timestamp`, `uptime`, `version`, `environment`
+- [x] Readiness returns non-2xx if DB or Redis is not available
+- [x] Endpoint does not expose secrets, connection strings, stack traces
+- [x] Docker healthcheck uses `/health/ready`
 - [ ] CI/CD deploy verification uses `/health/ready`
 - [ ] There are unit/integration tests for healthy and unhealthy dependency scenarios
 

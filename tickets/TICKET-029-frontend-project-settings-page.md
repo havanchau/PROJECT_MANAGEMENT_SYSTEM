@@ -24,26 +24,26 @@ Create a Project Settings page that allows PM/Admin to manage project informatio
 ## Acceptance Criteria
 
 ### General Tab
-- [ ] Displays and allows editing project name and description
-- [ ] Display project key (read-only after creation)
-- [ ] Save button with loading state
-- [ ] Success/error notifications
+- [x] Displays and allows editing project name and description
+- [x] Display project key (read-only after creation)
+- [x] Save button with loading state
+- [x] Success/error notifications
 
 ### Members Tab
-- [ ] List of members: avatar, name, email, role, join date
-- [ ] "Invite Member" button opens the modal
-- [ ] Invite modal: search user by name/email with autocomplete
-- [ ] Select role when inviting (PM, Member, Viewer)
-- [ ] Change role: dropdown inline or modal
-- [ ] Remove member: confirm dialog -> remove
-- [ ] Displays the owner badge for the project owner
-- [ ] Cannot remove project owner (button disabled or hidden)
-- [ ] Only PM/Admin can see invite/change role/remove buttons
+- [x] List of members: avatar, name, email, role, join date
+- [x] "Invite Member" button opens the modal
+- [x] Invite modal: search user by name/email with autocomplete
+- [x] Select role when inviting (PM, Member, Viewer)
+- [x] Change role: dropdown inline or modal
+- [x] Remove member: confirm dialog -> remove
+- [x] Displays the owner badge for the project owner
+- [x] Cannot remove project owner (button disabled or hidden)
+- [x] Only PM/Admin can see invite/change role/remove buttons
 
 ### Danger Zone
-- [ ] "Delete Project" button (Admin only)
-- [ ] Confirm dialog requires typing project name to confirm
-- [ ] After delete -> redirect to project list
+- [x] "Delete Project" button (Admin only)
+- [x] Confirm dialog requires typing project name to confirm
+- [x] After delete -> redirect to project list
 
 ---
 

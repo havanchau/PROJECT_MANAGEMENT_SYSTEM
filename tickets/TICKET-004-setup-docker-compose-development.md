@@ -27,14 +27,14 @@ Includes:
 
 - [ ] `docker-compose up -d` started PostgreSQL and Redis successfully
 - [ ] Running `npm start` from the root starts `apps/api` and `apps/web` against Docker services
-- [ ] PostgreSQL accessible at `localhost:5432` with database, user, password from env
+- [x] PostgreSQL accessible at `localhost:5432` with database, user, password from env
 - [ ] Redis accessible at `localhost:6379`
 - [ ] Data is persisted via Docker volumes (no data is lost when restarting containers)
-- [ ] `.env.example` contains all required variables with sample values
-- [ ] `docker-compose.override.yml` expose ports for development
-- [ ] Health checks are configured for both PostgreSQL and Redis
+- [x] `.env.example` contains all required variables with sample values
+- [x] `docker-compose.override.yml` expose ports for development
+- [x] Health checks are configured for both PostgreSQL and Redis
 - [ ] `docker-compose down -v` wipes volumes when reset
-- [ ] README section instructions on how to use Docker Compose
+- [x] README section instructions on how to use Docker Compose
 
 ---
 

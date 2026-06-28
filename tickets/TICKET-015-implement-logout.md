@@ -23,11 +23,11 @@ Access token (JWT) is stateless so it cannot be invalidated directly. Given the 
 
 ## Acceptance Criteria
 
-- [ ] `POST /api/v1/auth/logout` invalidate refresh token in database
-- [ ] Endpoint requires authentication (JwtAuthGuard)
-- [ ] After logout, renewing old tokens cannot be used to get new tokens
-- [ ] Response: `{ statusCode: 200, message: 'Logged out successfully' }`
-- [ ] Calling logout multiple times does not cause an error (idempotent)
+- [x] `POST /api/v1/auth/logout` invalidate refresh token in database
+- [x] Endpoint requires authentication (JwtAuthGuard)
+- [x] After logout, renewing old tokens cannot be used to get new tokens
+- [x] Response: `{ statusCode: 200, message: 'Logged out successfully' }`
+- [x] Calling logout multiple times does not cause an error (idempotent)
 
 ---
 

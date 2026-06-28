@@ -27,17 +27,17 @@ This is the most important ticket for frontend auth, connecting all auth compone
 
 ## Acceptance Criteria
 
-- [ ] `authService` provides methods: `login()`, `register()`, `refresh()`, `logout()`
-- [ ] Axios request interceptor automatically attaches the `Authorization: Bearer <accessToken>` header
-- [ ] Axios response interceptor catch 401 -> automatically call refresh token -> retry original request
-- [ ] If refresh token also fails -> redirect to `/login`
-- [ ] Access token stored in memory (JavaScript variable, NOT localStorage)
-- [ ] Refresh token stored in localStorage (or httpOnly cookie if the backend supports it)
-- [ ] `useAuth()` hook returns: `{ user, isAuthenticated, isLoading, login, logout }`
-- [ ] `ProtectedRoute` component redirects to `/login` if not authenticated
-- [ ] When app loads, automatically check stored refresh token -> attempt refresh -> restore session
-- [ ] Race condition handling: multiple 401 requests only trigger 1 refresh
-- [ ] After logout: clear all tokens, redirect to `/login`
+- [x] `authService` provides methods: `login()`, `register()`, `refresh()`, `logout()`
+- [x] Axios request interceptor automatically attaches the `Authorization: Bearer <accessToken>` header
+- [x] Axios response interceptor catch 401 -> automatically call refresh token -> retry original request
+- [x] If refresh token also fails -> redirect to `/login`
+- [x] Access token stored in memory (JavaScript variable, NOT localStorage)
+- [x] Refresh token stored in localStorage (or httpOnly cookie if the backend supports it)
+- [x] `useAuth()` hook returns: `{ user, isAuthenticated, isLoading, login, logout }`
+- [x] `ProtectedRoute` component redirects to `/login` if not authenticated
+- [x] When app loads, automatically check stored refresh token -> attempt refresh -> restore session
+- [x] Race condition handling: multiple 401 requests only trigger 1 refresh
+- [x] After logout: clear all tokens, redirect to `/login`
 
 ---
 

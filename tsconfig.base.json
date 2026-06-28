@@ -1,0 +1,40 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictPropertyInitialization": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@pms/config": [
+        "packages/config/src/index.ts"
+      ],
+      "@pms/config/*": [
+        "packages/config/src/*"
+      ],
+      "@pms/contracts": [
+        "packages/contracts/src/index.ts"
+      ],
+      "@pms/contracts/*": [
+        "packages/contracts/src/*"
+      ],
+      "@pms/utils": [
+        "packages/utils/src/index.ts"
+      ],
+      "@pms/utils/*": [
+        "packages/utils/src/*"
+      ]
+    }
+  }
+}

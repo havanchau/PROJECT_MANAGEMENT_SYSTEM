@@ -24,13 +24,13 @@ Create a Redis module/service that can be injected into any module that needs to
 
 ## Acceptance Criteria
 
-- [ ] Redis module created and exported `RedisService`
-- [ ] Redis connection successful with configuration from environment variables
-- [ ] Health check for Redis operation (`GET /health` includes Redis status)
-- [ ] RedisService provides basic methods: `get`, `set`, `del`, `setex` (set with expiry)
-- [ ] Graceful shutdown - closes Redis connection when app shutdown
-- [ ] Retry logic when Redis connection is lost
-- [ ] Error handling when Redis is not available (app still starts but logs warning)
+- [x] Redis module created and exported `RedisService`
+- [x] Redis connection successful with configuration from environment variables
+- [x] Health check for Redis operation (`GET /health` includes Redis status)
+- [x] RedisService provides basic methods: `get`, `set`, `del`, `setex` (set with expiry)
+- [x] Graceful shutdown - closes Redis connection when app shutdown
+- [x] Retry logic when Redis connection is lost
+- [x] Error handling when Redis is not available (app still starts but logs warning)
 
 ---
 
@@ -95,6 +95,6 @@ export class RedisService implements OnModuleDestroy {
 
 - [ ] Unit test for RedisService: mock ioredis client, verify get/set/del
 - [ ] Integration test: verify real Redis container connection
-- [ ] Verify health check endpoint returns Redis status
+- [x] Verify health check endpoint returns Redis status
 - [ ] Verify graceful shutdown closes the connection
 - [ ] Verify retry logic when Redis restart

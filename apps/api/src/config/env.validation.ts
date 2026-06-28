@@ -1,0 +1,27 @@
+import * as Joi from 'joi';
+
+export const envValidationSchema = Joi.object({
+  NODE_ENV: Joi.string().valid('development', 'test', 'staging', 'production').default('development'),
+  API_PORT: Joi.number().port().default(3001),
+  API_PREFIX: Joi.string().default('api/v1'),
+  LOG_LEVEL: Joi.string().valid('error', 'warn', 'info', 'debug').default('info'),
+  JWT_ACCESS_SECRET: Joi.string().required(),
+  JWT_ACCESS_EXPIRY: Joi.string().default('15m'),
+  JWT_REFRESH_SECRET: Joi.string().required(),
+  JWT_REFRESH_EXPIRY: Joi.string().default('7d'),
+  DB_HOST: Joi.string().required(),
+  DB_PORT: Joi.number().port().default(5432),
+  DB_USERNAME: Joi.string().required(),
+  DB_PASSWORD: Joi.string().required(),
+  DB_DATABASE: Joi.string().required(),
+  DB_POOL_MIN: Joi.number().min(1).default(2),
+  DB_POOL_MAX: Joi.number().min(1).default(10),
+  REDIS_HOST: Joi.string().required(),
+  REDIS_PORT: Joi.number().port().default(6379),
+  REDIS_URL: Joi.string().uri({ scheme: ['redis'] }).optional(),
+  AWS_REGION: Joi.string().default('ap-southeast-1'),
+  AWS_ACCESS_KEY_ID: Joi.string().allow('').optional(),
+  AWS_SECRET_ACCESS_KEY: Joi.string().allow('').optional(),
+  S3_BUCKET_NAME: Joi.string().required(),
+  CORS_ORIGINS: Joi.string().required(),
+});

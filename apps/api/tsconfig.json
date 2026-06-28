@@ -1,0 +1,55 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "incremental": true,
+    "baseUrl": ".",
+    "paths": {
+      "@pms/config": [
+        "../../packages/config/src/index.ts"
+      ],
+      "@pms/config/*": [
+        "../../packages/config/src/*"
+      ],
+      "@pms/contracts": [
+        "../../packages/contracts/src/index.ts"
+      ],
+      "@pms/contracts/*": [
+        "../../packages/contracts/src/*"
+      ],
+      "@pms/utils": [
+        "../../packages/utils/src/index.ts"
+      ],
+      "@pms/utils/*": [
+        "../../packages/utils/src/*"
+      ],
+      "@api/*": [
+        "src/*"
+      ],
+      "@common/*": [
+        "src/common/*"
+      ],
+      "@config/*": [
+        "src/config/*"
+      ],
+      "@modules/*": [
+        "src/modules/*"
+      ],
+      "@realtime/*": [
+        "src/realtime/*"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*",
+    "test/**/*"
+  ]
+}

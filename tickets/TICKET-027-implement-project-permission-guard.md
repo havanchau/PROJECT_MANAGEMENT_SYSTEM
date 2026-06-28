@@ -25,15 +25,15 @@ According to permission matrix in spec:
 
 ## Acceptance Criteria
 
-- [ ] `ProjectRolesGuard` checks user's roles in a specific project
-- [ ] `@ProjectRoles('pm')` decorator restrict route for PMs in that project
-- [ ] `@ProjectRoles('pm', 'member')` allows PM and Member
-- [ ] System Admin bypasses all project role checks
-- [ ] User is not a member of the project -> `403 Forbidden`
-- [ ] Project does not exist -> `404 Not Found`
-- [ ] Guard automatically extracts `projectId` from route params (`:id` or `:projectId`)
-- [ ] Guard can be combined with JwtAuthGuard (must be authenticated first)
-- [ ] Attach project member info to the request object for use in the controller
+- [x] `ProjectRolesGuard` checks user's roles in a specific project
+- [x] `@ProjectRoles('pm')` decorator restrict route for PMs in that project
+- [x] `@ProjectRoles('pm', 'member')` allows PM and Member
+- [x] System Admin bypasses all project role checks
+- [x] User is not a member of the project -> `403 Forbidden`
+- [x] Project does not exist -> `404 Not Found`
+- [x] Guard automatically extracts `projectId` from route params (`:id` or `:projectId`)
+- [x] Guard can be combined with JwtAuthGuard (must be authenticated first)
+- [x] Attach project member info to the request object for use in the controller
 
 ---
 
@@ -144,6 +144,6 @@ export const ProjectMembership = createParamDecorator(
 - [ ] Unit test: projectId extracted from `params.id` correctly
 - [ ] Unit test: projectId extracted from `params.projectId` correctly
 - [ ] Unit test: membership info attached to request
-- [ ] E2E test: PM access PM-only route -> 200
+- [x] E2E test: PM access PM-only route -> 200
 - [ ] E2E test: Viewer access PM-only route -> 403
 - [ ] E2E test: Non-member access project route -> 403

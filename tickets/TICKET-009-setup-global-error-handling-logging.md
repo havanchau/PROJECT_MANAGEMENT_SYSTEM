@@ -26,15 +26,15 @@ Set up a global error handling and logging system for the NestJS backend. Object
 
 ## Acceptance Criteria
 
-- [ ] Global `HttpExceptionFilter` handles all exception types (HttpException, TypeORM errors, generic errors)
-- [ ] Unified Error response format: `{ statusCode, message, error, timestamp, path, correlationId }`
-- [ ] Validation errors returns details: `{ statusCode: 400, message: [...field errors], error: 'Validation Error' }`
-- [ ] Logging interceptor log: method, url, status code, response time (ms) for all requests
-- [ ] Logger uses Winston or Pino with JSON format
-- [ ] Log levels: error, warn, info, debug (configurable qua env)
-- [ ] Correlation ID is generated for each request and included in response headers (`X-Correlation-Id`)
-- [ ] Sensitive data is NOT logged (passwords, tokens, etc.)
-- [ ] Unhandled exceptions returns 500 with generic message (no leak stack trace in production)
+- [x] Global `HttpExceptionFilter` handles all exception types (HttpException, TypeORM errors, generic errors)
+- [x] Unified Error response format: `{ statusCode, message, error, timestamp, path, correlationId }`
+- [x] Validation errors returns details: `{ statusCode: 400, message: [...field errors], error: 'Validation Error' }`
+- [x] Logging interceptor log: method, url, status code, response time (ms) for all requests
+- [x] Logger uses Winston or Pino with JSON format
+- [x] Log levels: error, warn, info, debug (configurable qua env)
+- [x] Correlation ID is generated for each request and included in response headers (`X-Correlation-Id`)
+- [x] Sensitive data is NOT logged (passwords, tokens, etc.)
+- [x] Unhandled exceptions returns 500 with generic message (no leak stack trace in production)
 
 ---
 

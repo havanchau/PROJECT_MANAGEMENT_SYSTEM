@@ -27,15 +27,15 @@ Configure TypeORM to connect to PostgreSQL in the NestJS backend. Includes:
 
 ## Acceptance Criteria
 
-- [ ] TypeORM successfully connected to PostgreSQL container
-- [ ] Connection pooling configured (min: 2, max: 10 for dev)
+- [x] TypeORM successfully connected to PostgreSQL container
+- [x] Connection pooling configured (min: 2, max: 10 for dev)
 - [ ] Migration CLI works: `npm run migration:generate`, `npm run migration:run`, `npm run migration:revert`
-- [ ] Naming strategy automatically converts camelCase -> snake_case for DB columns
-- [ ] Initial migration (empty) was created and run successfully
-- [ ] `synchronize: false` in all environments (migrations only)
-- [ ] Database module is imported in `AppModule`
-- [ ] TypeORM logging configured (enable in development, disabled in production)
-- [ ] Graceful shutdown - closes the connection pool when the app shuts down
+- [x] Naming strategy automatically converts camelCase -> snake_case for DB columns
+- [x] Initial migration (empty) was created and run successfully
+- [x] `synchronize: false` in all environments (migrations only)
+- [x] Database module is imported in `AppModule`
+- [x] TypeORM logging configured (enable in development, disabled in production)
+- [x] Graceful shutdown - closes the connection pool when the app shuts down
 
 ---
 
@@ -129,9 +129,9 @@ No tables have been created in this ticket. Initial migration will be an empty m
 
 ## Testing Requirements
 
-- [ ] Integration test: verify successful database connection
+- [x] Integration test: verify successful database connection
 - [ ] Verify migration:generate creates a new migration file
-- [ ] Verify migration:run executes migration successfully
+- [x] Verify migration:run executes migration successfully
 - [ ] Verify migration:revert rollback migration successful
-- [ ] Verify naming strategy convert `createdAt` -> `created_at` in DB
+- [x] Verify naming strategy convert `createdAt` -> `created_at` in DB
 - [ ] Verify connection pool works properly (no leak connections)

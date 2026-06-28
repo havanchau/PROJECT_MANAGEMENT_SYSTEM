@@ -21,17 +21,17 @@ Monorepo uses npm workspaces to manage dependencies between apps and shared pack
 
 ## Acceptance Criteria
 
-- [ ] The `apps/api` and `apps/web` directories are created with a basic structure
-- [ ] The `packages/config`, `packages/contracts`, and `packages/utils` directories are created
-- [ ] Root `package.json` configured with workspaces: `apps/*`, `packages/*`
-- [ ] Root `package.json` configured with workspace scripts (`start`, `dev`, `build`, `lint`, `test`, `format`)
-- [ ] `npm start` starts both `apps/api` and `apps/web` concurrently
-- [ ] Root `tsconfig.base.json` defines aliases for `@pms/config`, `@pms/contracts`, and `@pms/utils`
-- [ ] File `.gitignore` includes rules for Node.js, TypeScript, IDE files, environment files, build outputs
-- [ ] File `.editorconfig` configures indent style (2 spaces), charset (utf-8), end_of_line (lf), trim_trailing_whitespace
-- [ ] File `README.md` contains project overview, tech stack, getting started guide, project structure
-- [ ] Can run `npm install` (or `yarn`) from root without error
-- [ ] Git repository was successfully initialized with initial commit
+- [x] The `apps/api` and `apps/web` directories are created with a basic structure
+- [x] The `packages/config`, `packages/contracts`, and `packages/utils` directories are created
+- [x] Root `package.json` configured with workspaces: `apps/*`, `packages/*`
+- [x] Root `package.json` configured with workspace scripts (`start`, `dev`, `build`, `lint`, `test`, `format`)
+- [x] `npm start` starts both `apps/api` and `apps/web` concurrently
+- [x] Root `tsconfig.base.json` defines aliases for `@pms/config`, `@pms/contracts`, and `@pms/utils`
+- [x] File `.gitignore` includes rules for Node.js, TypeScript, IDE files, environment files, build outputs
+- [x] File `.editorconfig` configures indent style (2 spaces), charset (utf-8), end_of_line (lf), trim_trailing_whitespace
+- [x] File `README.md` contains project overview, tech stack, getting started guide, project structure
+- [x] Can run `npm install` (or `yarn`) from root without error
+- [x] Git repository was successfully initialized with initial commit
 
 ---
 
@@ -84,8 +84,8 @@ Monorepo uses npm workspaces to manage dependencies between apps and shared pack
 
 ## Testing Requirements
 
-- [ ] Verify `npm install` ran successfully from root directory
-- [ ] Verify workspace scripts have no syntax errors
-- [ ] Verify `npm start` starts both API and Web commands
-- [ ] Verify `.gitignore` properly excluding `node_modules/`, `.env`, `dist/`, `build/`
+- [x] Verify `npm install` ran successfully from root directory
+- [x] Verify workspace scripts have no syntax errors
+- [x] Verify `npm start` starts both API and Web commands
+- [x] Verify `.gitignore` properly excluding `node_modules/`, `.env`, `dist/`, `build/`
 - [ ] Verify `.editorconfig` is applied correctly in the IDE

@@ -22,18 +22,18 @@ Create entities and migration files for the `projects` and `project_members` tab
 
 ## Acceptance Criteria
 
-- [ ] Project entity is created with full columns: `id`, `name`, `key`, `description`, `owner_id`, `created_at`, `updated_at`
-- [ ] ProjectMember entities created: `id`, `project_id`, `user_id`, `role`, `created_at`
-- [ ] `projects.key` has a unique constraint (VARCHAR 10)
-- [ ] `project_members` has a unique constraint on `(project_id, user_id)`
-- [ ] Foreign keys are generated correctly:
+- [x] Project entity is created with full columns: `id`, `name`, `key`, `description`, `owner_id`, `created_at`, `updated_at`
+- [x] ProjectMember entities created: `id`, `project_id`, `user_id`, `role`, `created_at`
+- [x] `projects.key` has a unique constraint (VARCHAR 10)
+- [x] `project_members` has a unique constraint on `(project_id, user_id)`
+- [x] Foreign keys are generated correctly:
   - `projects.owner_id` -> `users.id`
   - `project_members.project_id` -> `projects.id` (CASCADE DELETE)
   - `project_members.user_id` -> `users.id` (CASCADE DELETE)
-- [ ] `project_members.role` uses enum: `pm`, `member`, `viewer`
-- [ ] Migration file ran successfully
+- [x] `project_members.role` uses enum: `pm`, `member`, `viewer`
+- [x] Migration file ran successfully
 - [ ] Migration revert successfully deleted tables
-- [ ] Relations are defined in entities (OneToMany, ManyToOne)
+- [x] Relations are defined in entities (OneToMany, ManyToOne)
 
 ---
 
@@ -151,10 +151,10 @@ export class ProjectMember {
 
 ## Testing Requirements
 
-- [ ] Verify migration created both tables successfully
-- [ ] Verify unique constraint on `projects.key`
-- [ ] Verify unique constraint on `(project_id, user_id)` in project_members
+- [x] Verify migration created both tables successfully
+- [x] Verify unique constraint on `projects.key`
+- [x] Verify unique constraint on `(project_id, user_id)` in project_members
 - [ ] Verify foreign key cascade: delete project -> delete related project_members
 - [ ] Verify foreign key cascade: delete user -> delete related project_members
-- [ ] Verify enum constraint on `project_members.role`
+- [x] Verify enum constraint on `project_members.role`
 - [ ] Verify migration revert deletes both tables

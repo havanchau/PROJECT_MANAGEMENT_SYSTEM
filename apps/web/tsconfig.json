@@ -1,0 +1,30 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "Bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "paths": {
+      "@pms/config": ["../../packages/config/src/index.ts"],
+      "@pms/config/*": ["../../packages/config/src/*"],
+      "@pms/contracts": ["../../packages/contracts/src/index.ts"],
+      "@pms/contracts/*": ["../../packages/contracts/src/*"],
+      "@pms/utils": ["../../packages/utils/src/index.ts"],
+      "@pms/utils/*": ["../../packages/utils/src/*"],
+      "@app/*": ["src/app/*"],
+      "@shell/*": ["src/shell/*"],
+      "@features/*": ["src/features/*"],
+      "@shared/*": ["src/shared/*"]
+    }
+  },
+  "include": ["src", "src/env.d.ts"],
+  "references": [{ "path": "./tsconfig.node.json" }]
+}

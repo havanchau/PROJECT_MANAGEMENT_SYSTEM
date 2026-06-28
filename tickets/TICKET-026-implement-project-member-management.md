@@ -25,20 +25,20 @@ Only Admin (system-level) or PM (project-level) has the right to manage members.
 
 ## Acceptance Criteria
 
-- [ ] `GET /api/v1/projects/:id/members` - list members with user info and roles
-- [ ] `POST /api/v1/projects/:id/members` - invite member
-- [ ] Invite by email or user ID
-  - [ ] Default role: `member`
-- [ ] Cannot invite user who is already a member -> 409 Conflict
-  - [ ] Cannot invite non-existent user -> 404 Not Found
-- [ ] `PATCH /api/v1/projects/:id/members/:userId` - change member role
-- [ ] Cannot change own role (except admin)
-  - [ ] Cannot change project owner's role
-- [ ] `DELETE /api/v1/projects/:id/members/:userId` - remove member
-  - [ ] Cannot remove project owner
-- [ ] Cannot remove self if it is the only PM
-- [ ] Permission: only Admin or PM can perform all the above operations
-- [ ] Viewer and Member can only view the members list
+- [x] `GET /api/v1/projects/:id/members` - list members with user info and roles
+- [x] `POST /api/v1/projects/:id/members` - invite member
+- [x] Invite by email or user ID
+  - [x] Default role: `member`
+- [x] Cannot invite user who is already a member -> 409 Conflict
+  - [x] Cannot invite non-existent user -> 404 Not Found
+- [x] `PATCH /api/v1/projects/:id/members/:userId` - change member role
+- [x] Cannot change own role (except admin)
+  - [x] Cannot change project owner's role
+- [x] `DELETE /api/v1/projects/:id/members/:userId` - remove member
+  - [x] Cannot remove project owner
+- [x] Cannot remove self if it is the only PM
+- [x] Permission: only Admin or PM can perform all the above operations
+- [x] Viewer and Member can only view the members list
 
 ---
 

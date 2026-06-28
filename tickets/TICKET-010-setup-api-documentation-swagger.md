@@ -26,13 +26,13 @@ Includes:
 
 ## Acceptance Criteria
 
-- [ ] Swagger UI accessible at `http://localhost:3001/api/docs`
-- [ ] API prefix is set to `/api/v1`
-- [ ] Swagger displays project name, description, version
-- [ ] Bearer JWT authentication configured in Swagger ("Authorize" button)
-- [ ] Swagger is only enabled in `development` and `staging` environments (disabled in production)
-- [ ] API responses are documented with proper schema
-- [ ] DTOs automatically appear in Swagger schemas (via `@ApiProperty()`)
+- [x] Swagger UI accessible at `http://localhost:3001/api/docs`
+- [x] API prefix is set to `/api/v1`
+- [x] Swagger displays project name, description, version
+- [x] Bearer JWT authentication configured in Swagger ("Authorize" button)
+- [x] Swagger is only enabled in `development` and `staging` environments (disabled in production)
+- [x] API responses are documented with proper schema
+- [x] DTOs automatically appear in Swagger schemas (via `@ApiProperty()`)
 
 ---
 

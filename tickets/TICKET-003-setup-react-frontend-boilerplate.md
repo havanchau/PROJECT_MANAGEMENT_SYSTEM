@@ -27,18 +27,18 @@ Organize folder structure clearly, scalable, suitable for large projects.
 
 ## Acceptance Criteria
 
-- [ ] React + TypeScript project successfully initialized with Vite
-- [ ] Ant Design is installed, theme configured, and sample component rendered
-- [ ] React Query `QueryClientProvider` is setup with default options (staleTime, retry)
-- [ ] Zustand store activity template (e.g. sidebar state)
-- [ ] Complete folder structure: `src/app/`, `src/shell/`, `src/features/`, `src/shared/`, `src/styles/`
-- [ ] ESLint + Prettier configuration for React + TypeScript
-- [ ] Axios instance is created with base URL from env, interceptors for auth header and error handling
-- [ ] React Router configured with basic routes: `/login`, `/register`, `/dashboard`, `/*` (404)
-- [ ] `npm run dev --workspace=@pms/web` successfully starts the dev server
-- [ ] `npm run build` creates a production build without errors
-- [ ] Path aliases configured for `@app/*`, `@shell/*`, `@features/*`, `@shared/*`
-- [ ] `apps/web` imports shared config/contracts through `@pms/config` and `@pms/contracts`
+- [x] React + TypeScript project successfully initialized with Vite
+- [x] Ant Design is installed, theme configured, and sample component rendered
+- [x] React Query `QueryClientProvider` is setup with default options (staleTime, retry)
+- [x] Zustand store activity template (e.g. sidebar state)
+- [x] Complete folder structure: `src/app/`, `src/shell/`, `src/features/`, `src/shared/`, `src/styles/`
+- [x] ESLint + Prettier configuration for React + TypeScript
+- [x] Axios instance is created with base URL from env, interceptors for auth header and error handling
+- [x] React Router configured with basic routes: `/login`, `/register`, `/dashboard`, `/*` (404)
+- [x] `npm run dev --workspace=@pms/web` successfully starts the dev server
+- [x] `npm run build` creates a production build without errors
+- [x] Path aliases configured for `@app/*`, `@shell/*`, `@features/*`, `@shared/*`
+- [x] `apps/web` imports shared config/contracts through `@pms/config` and `@pms/contracts`
 
 ---
 
@@ -127,8 +127,8 @@ const apiClient = axios.create({
 
 ## Testing Requirements
 
-- [ ] Verify dev server starts and renders Ant Design component
-- [ ] Verify proxy setting forward `/api` requests is correct
+- [x] Verify dev server starts and renders Ant Design component
+- [x] Verify proxy setting forward `/api` requests is correct
 - [ ] Verify path alias `@/` resolve true
-- [ ] Verify React Query devtools displays in development mode
-- [ ] Verify axios interceptor attach token to request header
+- [x] Verify React Query devtools displays in development mode
+- [x] Verify axios interceptor attach token to request header

@@ -21,14 +21,14 @@ The `users` table stores user information including: personal information (name,
 
 ## Acceptance Criteria
 
-- [ ] User entity is created with full columns according to spec: `id`, `name`, `email`, `password`, `avatar`, `role`, `created_at`, `updated_at`
-- [ ] `id` uses UUID (auto-generated)
-- [ ] `email` has a unique index
-- [ ] `role` uses enum with values `admin` and `user`, default is `user`
-- [ ] `avatar` nullable (VARCHAR 500)
-- [ ] `created_at` and `updated_at` automatically set/update (TypeORM decorators)
-- [ ] Migration file was successfully generated
-- [ ] Migration ran successfully, creating table `users` in the database
+- [x] User entity is created with full columns according to spec: `id`, `name`, `email`, `password`, `avatar`, `role`, `created_at`, `updated_at`
+- [x] `id` uses UUID (auto-generated)
+- [x] `email` has a unique index
+- [x] `role` uses enum with values `admin` and `user`, default is `user`
+- [x] `avatar` nullable (VARCHAR 500)
+- [x] `created_at` and `updated_at` automatically set/update (TypeORM decorators)
+- [x] Migration file was successfully generated
+- [x] Migration ran successfully, creating table `users` in the database
 - [ ] Migration revert successfully deleted the table
 
 ---

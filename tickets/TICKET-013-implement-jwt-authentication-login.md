@@ -28,15 +28,15 @@ Includes setup JwtStrategy and JwtAuthGuard to protect routes that need authenti
 
 ## Acceptance Criteria
 
-- [ ] `POST /api/v1/auth/login` returns access token + refresh token when credentials are valid
-- [ ] Access token expires after 15 minutes
-- [ ] Refresh token expires after 7 days
-- [ ] Refresh token hash is stored in the database (column `refresh_token_hash` in table `users` or separate table `refresh_tokens`)
-- [ ] JwtStrategy validates the token and attaches the user to the request object
-- [ ] JwtAuthGuard protect routes - returns `401 Unauthorized` when there is no token or the token is expired
-- [ ] Response DOES NOT contain password
-- [ ] Invalid credentials (wrong email/password) returned `401 Unauthorized`
-- [ ] Token payload contains: `{ sub: userId, email, role }`
+- [x] `POST /api/v1/auth/login` returns access token + refresh token when credentials are valid
+- [x] Access token expires after 15 minutes
+- [x] Refresh token expires after 7 days
+- [x] Refresh token hash is stored in the database (column `refresh_token_hash` in table `users` or separate table `refresh_tokens`)
+- [x] JwtStrategy validates the token and attaches the user to the request object
+- [x] JwtAuthGuard protect routes - returns `401 Unauthorized` when there is no token or the token is expired
+- [x] Response DOES NOT contain password
+- [x] Invalid credentials (wrong email/password) returned `401 Unauthorized`
+- [x] Token payload contains: `{ sub: userId, email, role }`
 
 ---
 

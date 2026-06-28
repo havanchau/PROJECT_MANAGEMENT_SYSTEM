@@ -19,17 +19,17 @@ Create Project List page - main page after user logs in. Displays a list of proj
 
 ## Acceptance Criteria
 
-- [ ] Displays a list of projects in cards or table format (toggle view)
-- [ ] Each project card displays: name, key, description (truncated), member count, owner avatar, creation date
-- [ ] Button "Create Project" opens the modal form
-- [ ] Create Project modal: Name, Key (optional, auto-generated), Description
-- [ ] Validation on form: Name required (min 2 chars), Key format (if entered)
-- [ ] Search/filter projects by name
-- [ ] Click on project card -> navigate to project board (`/projects/:id/board`)
-- [ ] Empty state when there is no project (illustration + CTA button)
-- [ ] Loading skeleton while fetching data
-- [ ] Pagination or infinite scroll for long lists
-- [ ] Responsive design
+- [x] Displays a list of projects in cards or table format (toggle view)
+- [x] Each project card displays: name, key, description (truncated), member count, owner avatar, creation date
+- [x] Button "Create Project" opens the modal form
+- [x] Create Project modal: Name, Key (optional, auto-generated), Description
+- [x] Validation on form: Name required (min 2 chars), Key format (if entered)
+- [x] Search/filter projects by name
+- [x] Click on project card -> navigate to project board (`/projects/:id/board`)
+- [x] Empty state when there is no project (illustration + CTA button)
+- [x] Loading skeleton while fetching data
+- [x] Pagination or infinite scroll for long lists
+- [x] Responsive design
 
 ---
 

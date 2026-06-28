@@ -27,16 +27,16 @@ Includes:
 
 ## Acceptance Criteria
 
-- [ ] LoginPage component renders with Ant Design Form
-- [ ] Email field with validation: required, email format
-- [ ] Password field with password type (show/hide toggle)
-- [ ] Login button with loading state while calling API
-- [ ] Display error message from API (e.g. "Invalid credentials") using Ant Design Alert or message
-- [ ] Link "Don't have an account? Register" navigates to `/register`
-- [ ] After successful login -> redirect to `/dashboard` (or previous page)
-- [ ] Responsive: beautiful on both desktop and mobile
-- [ ] Form can be submitted using Enter key
-- [ ] Remember me checkbox (optional - save email to localStorage)
+- [x] LoginPage component renders with Ant Design Form
+- [x] Email field with validation: required, email format
+- [x] Password field with password type (show/hide toggle)
+- [x] Login button with loading state while calling API
+- [x] Display error message from API (e.g. "Invalid credentials") using Ant Design Alert or message
+- [x] Link "Don't have an account? Register" navigates to `/register`
+- [x] After successful login -> redirect to `/dashboard` (or previous page)
+- [x] Responsive: beautiful on both desktop and mobile
+- [x] Form can be submitted using Enter key
+- [x] Remember me checkbox (optional - save email to localStorage)
 
 ---
 

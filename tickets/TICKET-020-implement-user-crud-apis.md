@@ -25,15 +25,15 @@ All endpoints require authentication. Some operations are only for admins.
 
 ## Acceptance Criteria
 
-- [ ] `GET /api/v1/users` - list users with pagination (page, limit)
-- [ ] `GET /api/v1/users` - supports search by name or email (query param `?search=`)
-- [ ] `GET /api/v1/users/:id` - get user detail (exclude password)
-- [ ] `PATCH /api/v1/users/:id` - update own profile (name only)
-- [ ] `PATCH /api/v1/users/:id` - admin can update other users' roles
-- [ ] Users can only update their own profile (except admin)
-- [ ] All responses exclude password field
-- [ ] Pagination response format: `{ data: [...], meta: { page, limit, total, totalPages } }`
-- [ ] UserModule, UserController, UserService are created with correct patterns
+- [x] `GET /api/v1/users` - list users with pagination (page, limit)
+- [x] `GET /api/v1/users` - supports search by name or email (query param `?search=`)
+- [x] `GET /api/v1/users/:id` - get user detail (exclude password)
+- [x] `PATCH /api/v1/users/:id` - update own profile (name only)
+- [x] `PATCH /api/v1/users/:id` - admin can update other users' roles
+- [x] Users can only update their own profile (except admin)
+- [x] All responses exclude password field
+- [x] Pagination response format: `{ data: [...], meta: { page, limit, total, totalPages } }`
+- [x] UserModule, UserController, UserService are created with correct patterns
 
 ---
 
@@ -169,6 +169,6 @@ async updateUser(
 - [ ] Unit test: non-admin cannot update another user's profile -> 403
 - [ ] Unit test: non-admin cannot change role -> 403
 - [ ] Unit test: admin can change another user's role
-- [ ] E2E test: `GET /users?search=john` -> filtered results
-- [ ] E2E test: `PATCH /users/:id` with own ID -> 200
-- [ ] E2E test: `PATCH /users/:id` with other ID (non-admin) -> 403
+- [x] E2E test: `GET /users?search=john` -> filtered results
+- [x] E2E test: `PATCH /users/:id` with own ID -> 200
+- [x] E2E test: `PATCH /users/:id` with other ID (non-admin) -> 403

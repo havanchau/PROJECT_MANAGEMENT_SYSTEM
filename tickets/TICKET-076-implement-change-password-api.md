@@ -32,15 +32,15 @@ The endpoint needs to authenticate the JWT, check the current password, validate
 
 ## Acceptance Criteria
 
-- [ ] Endpoint only for authenticated users to call
-- [ ] Request body includes `currentPassword`, `newPassword`, `confirmPassword`
-- [ ] `currentPassword` false returns `400 Bad Request`
-- [ ] `newPassword` must meet password policy: minimum 8 characters, with uppercase letters, lowercase letters, numbers, and special characters
-- [ ] `confirmPassword` must match `newPassword`
-- [ ] `newPassword` cannot match the current password
-- [ ] The new password is hashed with bcrypt before saving
-- [ ] Response never returns password hash
-- [ ] Refresh existing tokens of revoke or versioned users so that the old session is no longer valid
+- [x] Endpoint only for authenticated users to call
+- [x] Request body includes `currentPassword`, `newPassword`, `confirmPassword`
+- [x] `currentPassword` false returns `400 Bad Request`
+- [x] `newPassword` must meet password policy: minimum 8 characters, with uppercase letters, lowercase letters, numbers, and special characters
+- [x] `confirmPassword` must match `newPassword`
+- [x] `newPassword` cannot match the current password
+- [x] The new password is hashed with bcrypt before saving
+- [x] Response never returns password hash
+- [x] Refresh existing tokens of revoke or versioned users so that the old session is no longer valid
 - [ ] There are unit tests for success, wrong current password, weak password, password reuse
 - [ ] There is e2e test for full change password flow
 
@@ -147,5 +147,5 @@ async changePassword(userId: string, dto: ChangePasswordDto): Promise<void> {
 - [ ] Unit test: new weak password rejected by validation
 - [ ] Unit test: new password identical to old password rejected
 - [ ] Unit test: refresh tokens are revoke after changing password
-- [ ] E2E test: login with old password, change password, login again with new password
+- [x] E2E test: login with old password, change password, login again with new password
 - [ ] E2E test: refresh the old token that can no longer be used after changing the password
